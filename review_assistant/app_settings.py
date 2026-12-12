@@ -28,3 +28,20 @@ def load_app_settings(path: Path | None = None) -> dict:
         save_settings(settings, path)
         load_settings(path)
     return settings
+
+
+def save_app_settings(settings: dict, path: Path | None = None) -> None:
+    """Save the settings so they are remembered the next time the app starts."""
+    save_settings(settings, path or default_settings_path())
+
+
+def parse_thresholds(review_text: str, likely_text: str) -> tuple[int, int]:
+    """Turn the two threshold boxes into numbers, or raise ValueError with a clear message."""
+    try:
+        review, likely = int(review_text.strip()), int(likely_text.strip())
+    except ValueError:
+        raise ValueError("Both thresholds must be whole numbers between 0 and 100.") from None
+    if not 0 <= review <= likely <= 100:
+        raise ValueError("Use numbers between 0 and 100, with the review threshold "
+                         "not higher than the likely threshold.")
+    return review, likely

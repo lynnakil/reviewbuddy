@@ -11,6 +11,7 @@ from review_assistant.duplicates import (
     detect_duplicates,
     remove_confirmed_duplicates,
 )
+from review_assistant.app_settings import parse_thresholds, save_app_settings
 from review_assistant.review_queue import pairs_needing_review
 
 def plural(count: int, word: str) -> str:
@@ -36,6 +37,15 @@ class DuplicatesTab:
 
         bar = ctk.CTkFrame(parent, fg_color="transparent")
         bar.pack(fill="x", padx=10, pady=(10, 5))
+        settings = self.session.settings
+        ctk.CTkLabel(bar, text="Review threshold:").pack(side="left", padx=(5, 2))
+        self.review_entry = ctk.CTkEntry(bar, width=50)
+        self.review_entry.insert(0, str(settings["title_similarity_review"]))
+        self.review_entry.pack(side="left", padx=(0, 10))
+        ctk.CTkLabel(bar, text="Likely threshold:").pack(side="left", padx=(5, 2))
+        self.likely_entry = ctk.CTkEntry(bar, width=50)
+        self.likely_entry.insert(0, str(settings["title_similarity_likely"]))
+        self.likely_entry.pack(side="left", padx=(0, 10))
         self.find_button = ctk.CTkButton(bar, text="Find duplicates", command=self.start_search)
         self.find_button.pack(side="left", padx=5)
         self.progress = ctk.CTkProgressBar(bar, mode="indeterminate", width=250)
@@ -69,6 +79,15 @@ class DuplicatesTab:
         if self.session.papers is None:
             messagebox.showinfo("No papers yet", "Load at least one file in the Import tab first.")
             return
+
+        try:
+            review, likely = parse_thresholds(self.review_entry.get(), self.likely_entry.get())
+        except ValueError as error:
+            messagebox.showerror("Check the thresholds", str(error))
+            return
+        self.session.settings["title_similarity_review"] = review
+        self.session.settings["title_similarity_likely"] = likely
+        save_app_settings(self.session.settings)
 
         self.find_button.configure(state="disabled")
         self.set_review_buttons(False)
