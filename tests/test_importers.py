@@ -83,3 +83,61 @@ def test_wos_abbreviated_columns(tmp_path):
     )
     assert df.iloc[0]["year"] == "2024"
     assert df.iloc[0]["doi"] == "10.1234/abc"
+def test_ris_import():
+    from review_assistant.importers import import_ris, COLUMNS
+
+    df = import_ris("ris_sample.ris")
+
+    assert len(df) == 3
+    assert list(df.columns) == COLUMNS
+    assert df.iloc[0]["record_id"] == "R0001"
+    assert df.iloc[0]["title"] == "Artificial Intelligence in Healthcare"
+    assert df.iloc[0]["authors"] == "Smith, John; Brown, Alice"
+    assert df.iloc[0]["doi"] == "10.1000/example1"
+    assert df.iloc[0]["source"] == "RIS"
+
+
+def test_ris_alternative_tags():
+    from review_assistant.importers import import_ris
+
+    df = import_ris("ris_sample.ris")
+
+    assert df.iloc[1]["title"] == "Machine Learning for Disease Prediction"
+    assert df.iloc[1]["year"] == "2023"
+    assert df.iloc[1]["authors"] == "Wilson, David; Taylor, Sarah"
+    assert df.iloc[1]["journal"] == "Medical Informatics Journal"
+    assert df.iloc[1]["abstract"] == "This study explores machine learning methods."
+
+
+def test_ris_multiline_abstract():
+    from review_assistant.importers import import_ris
+
+    df = import_ris("ris_sample.ris")
+
+    assert df.iloc[0]["abstract"] == (
+        "This study investigates artificial intelligence "
+        "applications in healthcare."
+    )
+
+
+def test_ris_missing_fields():
+    from review_assistant.importers import import_ris
+
+    df = import_ris("ris_sample.ris")
+
+    assert df.iloc[2]["doi"] == ""
+    assert df.iloc[2]["journal"] == ""
+    assert df.iloc[2]["pmid"] == ""
+    assert df.iloc[2]["abstract"] == ""
+
+
+def test_ris_empty_file(tmp_path):
+    from review_assistant.importers import import_ris, COLUMNS
+
+    filepath = tmp_path / "empty.ris"
+    filepath.write_text("", encoding="utf-8")
+
+    df = import_ris(filepath)
+
+    assert df.empty
+    assert list(df.columns) == COLUMNS

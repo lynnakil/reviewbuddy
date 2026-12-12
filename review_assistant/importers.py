@@ -1,6 +1,5 @@
 
-"""Read PubMed, Scopus and Web of Science exports into one standard table."""
-
+"""Read PubMed, Scopus, Web of Science and RIS exports into one standard table."""
 import re
 from pathlib import Path
 
@@ -150,3 +149,67 @@ def import_wos(filepath: str | Path) -> pd.DataFrame:
     ]
 
     return df[COLUMNS]
+def import_ris(filepath: str | Path) -> pd.DataFrame:
+    """Read a RIS bibliographic export and return the standard columns."""
+    with open(filepath, "r", encoding="utf-8-sig") as file:
+        content = file.read()
+
+    papers = []
+    fields = {}
+    current_field = None
+
+    def get_field(*names: str) -> str:
+        for name in names:
+            for value in fields.get(name, []):
+                if value.strip():
+                    return value.strip()
+        return ""
+
+    def save_record():
+        if not fields:
+            return
+
+        year_value = get_field("PY", "Y1", "DA")
+        year_match = re.search(r"\b\d{4}\b", year_value)
+
+        authors = fields.get("AU") or fields.get("A1") or []
+
+        papers.append({
+            "record_id": f"R{len(papers) + 1:04d}",
+            "title": get_field("TI", "T1", "CT"),
+            "authors": "; ".join(authors),
+            "year": year_match.group() if year_match else "",
+            "journal": get_field("JO", "JF", "T2", "JA"),
+            "doi": get_field("DO"),
+            "pmid": get_field("PM"),
+            "abstract": get_field("AB", "N2"),
+            "source": "RIS"
+        })
+
+    for line in content.splitlines():
+        match = re.match(r"^([A-Z0-9]{2})\s{2}-\s?(.*)$", line)
+
+        if match:
+            tag, value = match.groups()
+
+            if tag == "TY":
+                if fields:
+                    save_record()
+                    fields = {}
+
+            elif tag == "ER":
+                save_record()
+                fields = {}
+                current_field = None
+                continue
+
+            current_field = tag
+            fields.setdefault(tag, []).append(value.strip())
+
+        elif line.strip() and current_field:
+            fields[current_field][-1] += " " + line.strip()
+
+    if fields:
+        save_record()
+
+    return pd.DataFrame(papers, columns=COLUMNS)

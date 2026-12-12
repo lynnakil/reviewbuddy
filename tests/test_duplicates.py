@@ -177,3 +177,85 @@ def test_different_dois_require_review():
 
     assert len(matches) == 1
     assert matches.iloc[0]["status"] == "Identifier conflict - review"
+
+def test_year_tolerance():
+    for year, expected_match in [
+        ("2024", True),
+        ("2023", True),
+        ("2025", True),
+        ("2022", False),
+        ("2026", False),
+        ("", False),
+        ("unknown", False)
+    ]:
+        df = make_papers(
+            "Artificial Intelligence in Healthcare",
+            "Artificial Intelligence in Healthcare"
+        )
+
+        df["authors"] = ["Smith, John", "Smith J"]
+        df["year"] = ["2024", year]
+
+        matches = detect_duplicates(df)
+
+        if expected_match:
+            assert len(matches) == 1
+            assert matches.iloc[0]["status"] == "Likely duplicate"
+        else:
+            assert matches.empty
+def test_custom_likely_threshold():
+    df = make_papers(
+        "Artificial Intelligence in Healthcare",
+        "Artificial Intelligence in Health Care Systems"
+    )
+
+    df["authors"] = ["Smith J", "Smith, John"]
+
+    settings = {
+        "title_similarity_review": 70,
+        "title_similarity_likely": 80
+    }
+
+    matches = detect_duplicates(df, settings=settings)
+
+    assert len(matches) == 1
+    assert matches.iloc[0]["status"] == "Likely duplicate"
+
+
+def test_custom_review_threshold():
+    df = make_papers(
+        "Artificial Intelligence in Healthcare",
+        "Artificial Intelligence in Health Care Systems"
+    )
+
+    df["authors"] = ["Smith J", "Smith, John"]
+
+    settings = {
+        "title_similarity_review": 70,
+        "title_similarity_likely": 100
+    }
+
+    matches = detect_duplicates(df, settings=settings)
+
+    assert len(matches) == 1
+    assert matches.iloc[0]["status"] == "Uncertain"
+
+    settings["title_similarity_review"] = 100
+
+    matches = detect_duplicates(df, settings=settings)
+
+    assert matches.empty
+
+
+def test_invalid_thresholds():
+    import pytest
+
+    df = make_papers("Paper A", "Paper B")
+
+    settings = {
+        "title_similarity_review": 95,
+        "title_similarity_likely": 80
+    }
+
+    with pytest.raises(ValueError):
+        detect_duplicates(df, settings=settings)

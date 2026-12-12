@@ -1,27 +1,40 @@
-
 """Find, classify and remove duplicate records."""
 
 import pandas as pd
 from rapidfuzz import fuzz
 
-from review_assistant.cleaning import clean_title, clean_doi, clean_identifier
+from review_assistant.app_settings import DEFAULT_SETTINGS
+from review_assistant.cleaning import (
+    clean_title,
+    clean_doi,
+    clean_identifier,
+    clean_author
+)
 
 
 def get_first_author(authors: object) -> str:
-    """Return the first author's name in lower case, or '' if missing."""
-    if pd.isna(authors) or not str(authors).strip():
-        return ""
-
-    return str(authors).split(",")[0].strip().lower()
+    """Return the first author's normalised surname and initial."""
+    return clean_author(authors)
 
 
-def detect_duplicates(df: pd.DataFrame) -> pd.DataFrame:
+def detect_duplicates(
+    df: pd.DataFrame,
+    settings: dict | None = None
+) -> pd.DataFrame:
     """Compare every pair of records and return the candidate duplicate pairs.
 
     Each pair gets a status: 'Confirmed duplicate', 'Identifier conflict -
     review', 'Likely duplicate' or 'Uncertain'. Pairs that do not match are
     left out. Returns columns paper1, paper2, similarity and status.
     """
+    config = {**DEFAULT_SETTINGS, **(settings or {})}
+
+    review_threshold = float(config["title_similarity_review"])
+    likely_threshold = float(config["title_similarity_likely"])
+
+    if not 0 <= review_threshold <= likely_threshold <= 100:
+        raise ValueError("Invalid similarity thresholds")
+
     matches = []
 
     for i in range(len(df)):
@@ -44,15 +57,20 @@ def detect_duplicates(df: pd.DataFrame) -> pd.DataFrame:
             same_pmid = bool(pmid1 and pmid1 == pmid2)
             different_doi = bool(doi1 and doi2 and doi1 != doi2)
 
-            year1 = str(paper1["year"]).strip()
-            year2 = str(paper2["year"]).strip()
-            same_year = bool(year1 and year1 == year2)
+            try:
+                year1 = int(str(paper1["year"]).strip())
+                year2 = int(str(paper2["year"]).strip())
+                same_year = abs(year1 - year2) <= 1
+            except (ValueError, TypeError):
+                same_year = False
 
             author1 = get_first_author(paper1["authors"])
             author2 = get_first_author(paper2["authors"])
             same_author = bool(author1 and author1 == author2)
 
-            if different_doi and (score >= 80 or same_pmid):
+            if different_doi and (
+                score >= review_threshold or same_pmid
+            ):
                 status = "Identifier conflict - review"
 
             elif same_doi or same_pmid:
@@ -61,10 +79,10 @@ def detect_duplicates(df: pd.DataFrame) -> pd.DataFrame:
                 else:
                     status = "Identifier conflict - review"
 
-            elif score >= 95 and same_year and same_author:
+            elif score >= likely_threshold and same_year and same_author:
                 status = "Likely duplicate"
 
-            elif score >= 80 and same_year and same_author:
+            elif score >= review_threshold and same_year and same_author:
                 status = "Uncertain"
 
             else:
@@ -131,7 +149,10 @@ def remove_confirmed_duplicates(
 
 
 def apply_review_decision(
-    df: pd.DataFrame, paper1_id: str, paper2_id: str, decision: str
+    df: pd.DataFrame,
+    paper1_id: str,
+    paper2_id: str,
+    decision: str
 ) -> pd.DataFrame:
     """Apply the user's decision on a pair: 'same' removes paper2, 'different' keeps both."""
     if decision not in ["same", "different"]:

@@ -6,12 +6,12 @@ import customtkinter as ctk
 import pandas as pd
 
 from review_assistant.file_checks import InvalidFileError, check_records
-from review_assistant.importers import import_pubmed, import_scopus, import_wos
+from review_assistant.importers import import_pubmed, import_scopus, import_wos, import_ris
 from review_assistant.record_ids import assign_unique_ids
-
 IMPORTERS = {
     "PubMed": (import_pubmed, [("PubMed export", ("*.nbib", "*.txt"))]),
     "Scopus": (import_scopus, [("Scopus export", "*.csv")]),
+    "RIS": (import_ris, [("RIS export", "*.ris")]),
     "Web of Science": (import_wos, [("Web of Science export", "*.txt")]),
 }
 

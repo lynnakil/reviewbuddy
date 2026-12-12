@@ -86,7 +86,9 @@ class DuplicatesTab:
     def run_detection(self, papers: pd.DataFrame) -> None:
         """Runs in the background thread. Never touch the window from here."""
         try:
-            matches = detect_duplicates(papers)
+            matches = detect_duplicates(
+                papers, settings=self.session.settings
+            )
             clean_papers, removed = remove_confirmed_duplicates(papers, matches)
             self.result = (matches, clean_papers, removed)
         except Exception as error:

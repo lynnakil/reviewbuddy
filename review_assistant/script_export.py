@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 IMPORTERS = {
     "PubMed": "import_pubmed",
     "Scopus": "import_scopus",
+    "RIS": "import_ris",
     "Web of Science": "import_wos",
 }
 
@@ -67,7 +68,8 @@ def build_session_script(
         "    [check_records(importer(path), source) for importer, path, source in files],",
         "    ignore_index=True))",
         "",
-        "matches = detect_duplicates(papers)",
+        f"settings = {settings!r}",
+        "matches = detect_duplicates(papers, settings=settings)",
         "clean, removed = remove_confirmed_duplicates(papers, matches)",
     ]
     if review_decisions:
