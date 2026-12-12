@@ -8,3 +8,10 @@ build/
 dist/
 *.spec
 pypi_dist/
+# External ASySD evaluation datasets
+case_study_1/asysd_data/
+
+# Temporary development and benchmarking files
+baseline_duplicates.py
+benchmark_optimization.py
+inspect_asysd.py

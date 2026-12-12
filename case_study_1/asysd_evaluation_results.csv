@@ -1,0 +1,4 @@
+Method,Removed,Remaining,TP,FP,FN,TN,Precision,Recall,Specificity,F1
+Systematic Review Assistant,859,986,859,0,402,584,1.0,0.6812,1.0,0.8104
+ASySD,1259,586,1259,0,2,584,1.0,0.9984,1.0,0.9992
+Human reviewers,896,949,893,3,368,581,0.9967,0.7082,0.9949,0.828

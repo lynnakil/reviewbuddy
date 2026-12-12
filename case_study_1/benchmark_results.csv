@@ -1,0 +1,4 @@
+records,candidate_pairs,removed,remaining,detection_seconds,total_seconds
+1000,1,0,1000,0.5095,0.5134
+5000,22,10,4990,15.6108,15.6196
+20000,327,159,19841,209.4146,209.4498
