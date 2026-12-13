@@ -38,6 +38,12 @@
 
 \journal{SoftwareX}
 
+%% No "Preprint submitted to" footer on the first page.
+\makeatletter
+\def\ps@pprintTitle{\let\@oddhead\@empty\let\@evenhead\@empty
+  \def\@oddfoot{\hfill\thepage\hfill}\let\@evenfoot\@oddfoot}
+\makeatother
+
 \begin{document}
 
 \begin{frontmatter}
@@ -226,15 +232,21 @@ The package is on PyPI (\texttt{pip install reviewbuddy}, then \texttt{reviewbud
 Every GUI step is available as a function (imports omitted):
 
 \begin{lstlisting}
-papers = assign_unique_ids(pd.concat(
-    [import_pubmed("real_pubmed.nbib"), import_scopus("simulated_scopus.csv")],
-    ignore_index=True))
-matches = detect_duplicates(papers, settings={"title_similarity_review": 80,
-                                              "title_similarity_likely": 95})
+pubmed = import_pubmed("real_pubmed.nbib")
+scopus = import_scopus("simulated_scopus.csv")
+papers = assign_unique_ids(pd.concat([pubmed, scopus], ignore_index=True))
+
+thresholds = {"title_similarity_review": 80,
+              "title_similarity_likely": 95}
+matches = detect_duplicates(papers, settings=thresholds)
 clean, removed = remove_confirmed_duplicates(papers, matches)
-agreement = calculate_agreement(combine_reviewers(
-    read_reviewer_decisions("reviewer_1.xlsx"), read_reviewer_decisions("reviewer_2.xlsx")))
-counts = complete_prisma_counts(identified=len(papers), duplicates_removed=removed,
+
+first = read_reviewer_decisions("reviewer_1.xlsx")
+second = read_reviewer_decisions("reviewer_2.xlsx")
+agreement = calculate_agreement(combine_reviewers(first, second))
+
+counts = complete_prisma_counts(
+    identified=len(papers), duplicates_removed=removed,
     records_excluded=1, reports_not_retrieved=3, full_text_excluded=1,
     sources={"PubMed": 10, "Scopus": 5})
 draw_prisma_diagram(counts, "prisma.png")
@@ -339,7 +351,7 @@ SUS score (0--100) & -- & 81.9 $\pm$ 7.6 \\
 \label{tab:usability}
 \end{table}
 
-The application reduced task time by 83.4\% overall (Table~\ref{tab:usability}). The saving was similar whether participants used the application first (81.1\%) or second (85.3\%), so it is not explained by familiarity with the records. Every participant found all five pairs with the application, compared with 4.1 on average by hand. The mean SUS score of 81.9 is above the commonly used average of 68 \cite{sauro2011}, and 14 of 17 participants scored above it. The task was small and its duplicates had identical titles, so these numbers show the benefit of automating clerical work rather than accuracy on hard duplicates, which case study 1 addresses.
+The application reduced task time by 83.4\% overall (Table~\ref{tab:usability}). The saving was similar whether participants used the application first (81.1\%) or second (85.3\%), suggesting that familiarity alone is unlikely to explain the time savings. Every participant found all five pairs with the application, compared with 4.1 on average by hand. The mean SUS score of 81.9 is above the commonly used average of 68 \cite{sauro2011}, and 14 of 17 participants scored above it. The task was small and its duplicates had identical titles, so these numbers show the benefit of automating clerical work rather than accuracy on hard duplicates, which case study 1 addresses.
 
 Beyond deduplication, the tool computes screener agreement directly from completed forms, with statistics that remain informative when inclusion rates are extreme, and draws the matching PRISMA diagram. Because each session can be exported as a report and a runnable script, a team can show how its numbers were obtained, which addresses a common criticism of point-and-click tools. The separate core package can be reused in teaching or combined with machine-learning screening in ASReview.
 
@@ -349,7 +361,7 @@ The tool also supports new questions: how often duplicates without shared identi
 \section{Conclusions}
 \label{sec:conclusions}
 
-\toolname{} combines multi-database import, blocked fuzzy deduplication with user review, two-reviewer agreement with kappa, PABAK and AC1, and the official PRISMA 2020 diagram in a free, offline desktop application with a reusable Python core, and exports every session as a report and a runnable script. On a public benchmark its automatic step removed no unique publication but only 68\% of duplicates, with the rest sent to the user, and in a 15-record task it reduced deduplication time by 83\%.
+\toolname{} combines multi-database import, blocked fuzzy deduplication with user review, two-reviewer agreement with kappa, PABAK and AC1, and the official PRISMA 2020 diagram in a free, offline desktop application with a reusable Python core, and exports every session as a report and a runnable script. On a public benchmark its automatic step removed no unique publication but only 68\% of duplicates, with additional candidate duplicates sent to the user for manual review, and in a 15-record task it reduced deduplication time by 83\%.
 
 The tool has limitations. Automatic recall is far below ASySD, the gain from user review was estimated rather than measured with real reviewers, and the thresholds were tuned on one benchmark. Run time grows faster than linearly and reaches minutes at 20,000 records. Screening decisions are collected through Excel forms, only two reviewers are supported, and there is no machine-learning prioritisation. The usability study was small, its participants knew the authors and may have rated the application favourably, it used easy duplicates, and it was not fully counterbalanced. The macOS application is not notarised. Future work includes higher automatic recall, faster blocking with vectorised similarity, Embase import, screening and more than two reviewers (Fleiss' kappa) inside the application, and evaluation on search exports from ongoing reviews.
 
@@ -378,7 +390,7 @@ The ASySD benchmark datasets are available from the ASySD Open Science Framework
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
 
-During the preparation of this work the authors used Claude (Anthropic) to help draft and edit the text and code. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
+During the preparation of this work the authors used Claude (Anthropic) and ChatGPT (OpenAI) to help draft and edit the text and code. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
 
 \section*{Acknowledgements}
 
