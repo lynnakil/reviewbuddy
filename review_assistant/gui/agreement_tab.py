@@ -88,7 +88,8 @@ class AgreementTab:
             return
         self.session.screening_files[reviewer] = path
         count = len(self.forms[reviewer])
-        self.form_labels[reviewer].configure(text=f"{Path(path).name} ({count} papers)", text_color="gray85")
+        self.form_labels[reviewer].configure(text=f"{Path(path).name} ({count} papers)",
+                                               text_color=("gray20", "gray85"))
         if self.forms[1] is not None and self.forms[2] is not None:
             self.calculate()
 

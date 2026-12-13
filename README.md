@@ -125,7 +125,7 @@ paper/                         SoftwareX manuscript (LaTeX source and PDF)
 
 ## Citation
 
-Archived on Zenodo: [10.5281/zenodo.24985254](https://doi.org/10.5281/zenodo.24985254). Citation details are in `CITATION.cff`.
+Archived on Zenodo: version 1.1.0 [10.5281/zenodo.25157876](https://doi.org/10.5281/zenodo.25157876); version 1.0.0 [10.5281/zenodo.24985254](https://doi.org/10.5281/zenodo.24985254). Citation details are in `CITATION.cff`.
 
 ## License
 

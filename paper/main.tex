@@ -1,6 +1,5 @@
 %%
-%% SoftwareX Original Software Publication
-%% Systematic Review Assistant
+%% SoftwareX Original Software Publication -- revised version
 %% Built on the official SoftwareX OSP LaTeX template (elsarticle).
 %%
 
@@ -9,6 +8,7 @@
 \usepackage{amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{float}
 \usepackage{array}
 \usepackage{pifont}
 \usepackage{tikz}
@@ -21,20 +21,20 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
 
+%% The tool's name is set once here.
+\newcommand{\toolname}{ReviewBuddy}
+\newcommand{\version}{v1.1.0}
+\newcommand{\repo}{https://github.com/lynnakil/reviewbuddy}
+%% Values still to be filled in are shown in red.
+\newcommand{\pending}[1]{\textcolor{red}{[#1]}}
+
 \newcommand{\yes}{\ding{51}}
 \newcommand{\no}{\ding{55}}
 \newcommand{\partly}{$\sim$}
-\newcommand{\repo}{https://github.com/lynnakil/systematic-review-assistant}
 
 \lstset{basicstyle=\ttfamily\footnotesize, columns=fullflexible,
   frame=single, breaklines=true, framerule=0.4pt, rulecolor=\color{gray!60},
   keywordstyle=\color{blue!60!black}, language=Python, showstringspaces=false}
-
-%% Shows the screenshot if the file is present, otherwise a labelled box,
-%% so the document always compiles.
-\newcommand{\screenshot}[2]{%
-  \IfFileExists{#1}{\includegraphics[width=#2]{#1}}{%
-    \fbox{\parbox[c][5cm][c]{#2}{\centering Upload \texttt{\detokenize{#1}}}}}}
 
 \journal{SoftwareX}
 
@@ -42,7 +42,7 @@
 
 \begin{frontmatter}
 
-\title{Systematic Review Assistant: An offline desktop tool for deduplication, reviewer agreement and PRISMA 2020 reporting in systematic reviews}
+\title{\toolname: An offline desktop tool for deduplication, reviewer agreement and PRISMA 2020 reporting in systematic reviews}
 
 \author[lau]{Lynn Akil\corref{cor1}}
 \ead{lynn.akil@lau.edu}
@@ -53,11 +53,11 @@
 \address[lau]{Department of Computer Science and Mathematics, Lebanese American University, Beirut, Lebanon}
 
 \begin{abstract}
-Before screening can begin, a systematic review team must merge exports from several bibliographic databases, remove duplicate records, measure agreement between independent screeners and count records for the PRISMA 2020 flow diagram. These steps are usually done by hand in spreadsheets or spread across separate tools. Systematic Review Assistant is an open-source Python package with a CustomTkinter desktop interface that performs them in one offline workflow. It imports PubMed, Scopus and Web of Science exports, classifies candidate duplicate pairs by confidence and asks the user to decide uncertain pairs, computes Cohen's kappa from two reviewers' screening forms, and draws a PRISMA 2020 flow diagram. Each session can be exported as a JSON report and as a Python script that repeats every step. In a usability study with 12 participants, deduplication took 84\% less time than by hand, and the mean System Usability Scale score was 81.0.
+Before screening, a systematic review team must merge exports from several databases, remove duplicate records, measure agreement between independent screeners and count records for the PRISMA 2020 flow diagram. These steps are usually done by hand or spread across separate tools. \toolname{} is an open-source Python package with a desktop interface that performs them in one offline workflow. It imports PubMed, Scopus, Web of Science and RIS exports, removes certain duplicates and sends uncertain pairs to the user, reports Cohen's kappa with a confidence interval, PABAK and Gwet's AC1, and draws the official PRISMA 2020 diagram. Sessions can be exported as a report and as a Python script. On the public ASySD benchmark (1,845 records), automatic removal had a precision of 1.00 and a recall of 0.68. In a 15-record deduplication task with 17 participants, the application reduced task time by 83\%.
 \end{abstract}
 
 \begin{keyword}
-Systematic review \sep Deduplication \sep Cohen's kappa \sep PRISMA 2020 \sep Reproducibility \sep Python
+Systematic review \sep Deduplication \sep Inter-rater agreement \sep PRISMA 2020 \sep Reproducibility \sep Python
 \end{keyword}
 
 \end{frontmatter}
@@ -65,69 +65,100 @@ Systematic review \sep Deduplication \sep Cohen's kappa \sep PRISMA 2020 \sep Re
 %% ---------------------------------------------------------------
 \section*{Code metadata}
 
-\begin{table}[!h]
+\begin{table}[H]
 \small
-\begin{tabular}{|l|p{4.5cm}|p{7.1cm}|}
+\begin{tabular}{|l|p{4.3cm}|p{7.4cm}|}
 \hline
 \textbf{Nr.} & \textbf{Code metadata description} & \textbf{Metadata} \\
 \hline
-C1 & Current code version & v1.0.0 \\
+C1 & Current code version & \version \\
 \hline
-C2 & Permanent link to code/repository used for this code version & \url{https://github.com/lynnakil/systematic-review-assistant/tree/v1.0.0} \\
+C2 & Permanent link to code/repository used for this code version & \url{https://github.com/lynnakil/reviewbuddy/tree/v1.1.0} \\
 \hline
-C3 & Permanent link to reproducible capsule & \url{https://github.com/lynnakil/systematic-review-assistant/tree/v1.0.0/case_study_1}, \url{https://github.com/lynnakil/systematic-review-assistant/tree/v1.0.0/case_study_2}, \url{https://github.com/lynnakil/systematic-review-assistant/tree/v1.0.0/user_study} \\
+C3 & Permanent link to reproducible capsule & \url{https://github.com/lynnakil/reviewbuddy/tree/v1.1.0/reproduce} \\
 \hline
-C4 & Permanent archive DOI & \url{https://doi.org/10.5281/zenodo.24985254} \\
+C4 & Legal code license & MIT License \\
 \hline
-C5 & Legal code license & MIT License \\
+C5 & Code versioning system used & Git \\
 \hline
-C6 & Code versioning system used & Git \\
+C6 & Software code languages, tools and services used & Python 3; pandas, RapidFuzz, openpyxl, Matplotlib, CustomTkinter; pytest; GitHub Actions; PyInstaller \\
 \hline
-C7 & Software code languages, tools and services used & Python 3; pandas, RapidFuzz, openpyxl, Matplotlib, CustomTkinter; pytest; GitHub Actions; PyInstaller \\
+C7 & Compilation requirements, operating environments and dependencies & Python $\geq$ 3.10 on Windows, macOS or Linux; \texttt{pip install reviewbuddy}; standalone executables for Windows and macOS \\
 \hline
-C8 & Compilation requirements, operating environments and dependencies & Python $\geq$ 3.10 on Windows, macOS or Linux; installable with \texttt{pip install systematic-review-assistant}; standalone executables for Windows and macOS on the GitHub release page \\
+C8 & Link to developer documentation/manual & \url{https://github.com/lynnakil/reviewbuddy/blob/v1.1.0/docs/USER_GUIDE.md} \\
 \hline
-C9 & Link to developer documentation/manual & \url{https://github.com/lynnakil/systematic-review-assistant/blob/main/README.md} and \texttt{docs/USER\_GUIDE.md} \\
-\hline
-C10 & Support email for questions & lynn.akil@lau.edu \\
+C9 & Support email for questions & lynn.akil@lau.edu \\
 \hline
 \end{tabular}
 \caption{Code metadata.}
 \label{tab:metadata}
 \end{table}
 
+\section*{Current executable software version}
+
+\begin{table}[H]
+\small
+\begin{tabular}{|l|p{4.3cm}|p{7.4cm}|}
+\hline
+\textbf{Nr.} & \textbf{(Executable) software metadata description} & \textbf{Metadata} \\
+\hline
+S1 & Current software version & \version \\
+\hline
+S2 & Permanent link to executables of this version & \url{https://github.com/lynnakil/reviewbuddy/releases/tag/v1.1.0} \\
+\hline
+S3 & Legal software license & MIT License \\
+\hline
+S4 & Computing platforms/operating systems & Windows, macOS; Linux via pip \\
+\hline
+S5 & Installation requirements and dependencies & None for the executables; Python $\geq$ 3.10 for pip \\
+\hline
+S6 & Link to user manual & \url{https://github.com/lynnakil/reviewbuddy/blob/v1.1.0/docs/USER_GUIDE.md} \\
+\hline
+S7 & Support email for questions & lynn.akil@lau.edu \\
+\hline
+\end{tabular}
+\caption{Software metadata.}
+\label{tab:executable}
+\end{table}
+
 %% ---------------------------------------------------------------
 \section{Motivation and significance}
 \label{sec:motivation}
 
-Systematic reviews follow a documented, repeatable process for finding and selecting studies, and the PRISMA 2020 statement asks authors to report how many records were identified, removed as duplicates, screened, excluded and finally included \cite{page2021}. A single review typically takes more than a year of work \cite{borah2017}, and a large share of that effort goes into tasks that are clerical rather than scientific.
+Systematic reviews follow a documented, repeatable process for finding and selecting studies, and the PRISMA 2020 statement asks authors to report how many records were identified, removed before screening, screened, excluded and included \cite{page2021}. A review typically takes more than a year of work \cite{borah2017}, and much of that effort is clerical.
 
-Three of these tasks come before or alongside title and abstract screening. First, a search run in several databases returns overlapping results in different file formats, and the same paper may appear with slightly different titles, capitalisation or missing identifiers. Removing these duplicates is usually done by hand or with a reference manager, and different methods remove different records \cite{bramer2016,mckeown2021}. Errors in either direction matter: a missed duplicate is screened twice, while a wrongly removed record is lost from the review. Second, most reviews use two independent screeners and report their agreement, commonly as Cohen's kappa \cite{cohen1960}, which teams often compute separately from their screening tool. Third, the counts for the PRISMA flow diagram are collected by hand across all of these steps, so a mistake at one stage carries forward.
+Three of these clerical tasks come before or alongside title and abstract screening. First, searches in several databases return overlapping results in different formats, and the same paper may appear with different capitalisation, an e-pub and a print year, variant author names or missing identifiers. Deduplication is usually done in a reference manager or by hand, and different methods remove different records \cite{bramer2016,mckeown2021,rathbone2015}. Errors in either direction matter: a missed duplicate is screened twice, while a wrongly removed record is lost from the review. Second, most reviews use two independent screeners and report their agreement, commonly as Cohen's kappa \cite{cohen1960}, which is often computed outside the screening tool. Third, the PRISMA counts are collected by hand across all of these steps, so an error at one stage carries forward.
 
-Existing tools cover parts of this workflow (Table~\ref{tab:comparison}). ASReview LAB is an open-source, locally installed tool centred on machine-learning-assisted screening \cite{vandeschoot2021}; its latest version hides records with duplicate titles and texts automatically during screening \cite{asreview3}. Rayyan is a web-based platform with a free tier, blind screening and conflict resolution between reviewers; automatic PRISMA diagrams require a premium subscription \cite{ouzzani2016,rayyanguide}. Covidence is a subscription web service that deduplicates imports, reports inter-rater reliability including Cohen's kappa, and generates a PRISMA diagram from recorded counts \cite{covidence,kellermeyer2018}. The PRISMA2020 R package and Shiny app produces compliant flow diagrams from counts entered by the user \cite{haddaway2022}, and ASySD is an open-source R tool and web application dedicated to deduplication \cite{hair2023}. Reference managers such as EndNote can also remove duplicates \cite{bramer2016}.
+Table~\ref{tab:comparison} compares related tools; features were checked against each tool's documentation or publication on 13 December 2026. Dedicated deduplicators (ASySD \cite{hair2023}, the SRA Deduplicator \cite{rathbone2015,forbes2024} and Deduklick \cite{borissov2022}) handle records without identifiers well but stop at deduplication. Reference managers (EndNote, Zotero) find duplicates but report neither agreement nor PRISMA counts \cite{bramer2016,zotero}. The R packages revtools \cite{westgate2019} and metagear \cite{lajeunesse2016} are free, offline and scriptable: revtools deduplicates and supports screening, and metagear distributes screening among reviewers, assesses inter-reviewer reliability and plots PRISMA flow charts, but both require R. ASReview LAB centres on machine-learning-assisted screening \cite{vandeschoot2021,asreview3}. Web platforms such as Rayyan, Covidence and CADIMA cover most of the workflow but require uploading the records, and Covidence requires a subscription \cite{ouzzani2016,covidence,kellermeyer2018,kohl2018}. The PRISMA2020 package draws compliant diagrams from counts entered by the user \cite{haddaway2022}.
 
-None of these tools combines deduplication, two-reviewer agreement and PRISMA reporting in a free application that runs entirely on the user's computer and can be repeated as a script. This combination matters for reviews of sensitive or unpublished material that cannot be uploaded to web services, for teams without institutional subscriptions, and for students and clinicians who do not write code. Systematic Review Assistant was built to fill this gap. It does not prioritise records with machine learning, so it complements ASReview rather than replacing it.
+The specific combination that is new is fuzzy deduplication with user review of uncertain pairs, two-reviewer agreement with prevalence-robust statistics, and a PRISMA 2020 diagram pre-filled from the same session, in a free desktop application that needs no programming, sends no data online, and exports every session as a runnable script. This matters for reviews of sensitive or unpublished material, for teams without subscriptions, and for clinicians who do not write code. The tool does not prioritise records with machine learning, so it complements ASReview.
 
-In practice, a user exports search results from PubMed, Scopus or Web of Science, loads them into the application, confirms or rejects uncertain duplicate pairs, sends a generated screening workbook to two reviewers, loads their completed forms to obtain Cohen's kappa, enters the remaining full-text counts, and exports the PRISMA diagram, the clean record list and a session report.
+A user loads database exports, confirms or rejects uncertain duplicate pairs, sends a generated screening workbook to two reviewers, loads their forms to obtain agreement statistics, enters the full-text counts, and exports the PRISMA diagram, the clean record list and a session report.
 
 \begin{table}[!t]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{2.6pt}
-\resizebox{\textwidth}{!}{\begin{tabular}{@{}lcccccccc@{}}
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}llcccccccccc@{}}
 \toprule
-Tool & Free & Open & Offline & Dedupl. & Two-rev. & Kappa & PRISMA & Script/API \\
+Tool & Version & Free & Open & Offline & No code & Dedupl. & No-ID match & Two-rev. & Agreement & PRISMA 2020 & Script/API \\
 \midrule
-ASReview LAB \cite{vandeschoot2021,asreview3} & \yes & \yes & \yes & \partly & \partly & \no & \no & \yes \\
-Rayyan \cite{ouzzani2016,rayyanguide} & \partly & \no & \no & \yes & \yes & \no & \partly & \no \\
-Covidence \cite{covidence,kellermeyer2018} & \no & \no & \no & \yes & \yes & \yes & \yes & \no \\
-PRISMA2020 \cite{haddaway2022} & \yes & \yes & \yes & \no & \no & \no & \yes & \yes \\
-ASySD \cite{hair2023} & \yes & \yes & \yes & \yes & \no & \no & \no & \yes \\
-EndNote \cite{bramer2016} & \no & \no & \yes & \yes & \no & \no & \no & \no \\
-\textbf{This work} & \yes & \yes & \yes & \yes & \yes & \yes & \yes & \yes \\
+ASReview LAB \cite{vandeschoot2021,asreview3} & 3 & \yes & \yes & \yes & \yes & \partly & \partly & \partly & \no & \no & \yes \\
+Rayyan \cite{ouzzani2016,rayyanguide} & web & \partly & \no & \no & \yes & \yes & \yes & \yes & \no & \partly & \no \\
+Covidence \cite{covidence,kellermeyer2018} & web & \no & \no & \no & \yes & \yes & \yes & \yes & \yes & \yes & \no \\
+CADIMA \cite{kohl2018} & web & \yes & \no & \no & \yes & \no & \no & \yes & \yes & \no & \no \\
+revtools \cite{westgate2019} & 0.4.1 & \yes & \yes & \yes & \partly & \yes & \yes & \partly & \no & \no & \yes \\
+metagear \cite{lajeunesse2016} & 0.7 & \yes & \yes & \yes & \partly & \no & \no & \yes & \yes & \partly & \yes \\
+ASySD \cite{hair2023} & 1.1.1 & \yes & \yes & \yes & \yes & \yes & \yes & \no & \no & \no & \yes \\
+SRA Deduplicator \cite{rathbone2015,forbes2024} & web & \yes & \no & \no & \yes & \yes & \yes & \no & \no & \no & \no \\
+Deduklick \cite{borissov2022} & web & \no & \no & \no & \yes & \yes & \yes & \no & \no & \no & \no \\
+EndNote \cite{bramer2016} & 2025 & \no & \no & \yes & \yes & \yes & \partly & \no & \no & \no & \no \\
+Zotero \cite{zotero} & 7 & \yes & \yes & \yes & \yes & \yes & \partly & \no & \no & \no & \no \\
+PRISMA2020 \cite{haddaway2022} & 1.1.4 & \yes & \yes & \yes & \partly & \no & \no & \no & \no & \yes & \yes \\
+\textbf{This work} & 1.1.0 & \yes & \yes & \yes & \yes & \yes & \yes & \yes & \yes & \yes & \yes \\
 \bottomrule
 \end{tabular}}
-\caption{Comparison with related tools. \yes{} = offered; \partly{} = partly offered (free tier only, premium feature, automatic hiding of duplicates without pair review, or shared screening without agreement statistics); \no{} = not offered or not documented. Offline: runs on the user's computer without uploading data. Script/API: steps can be run from code (R for PRISMA2020 and ASySD). Machine-learning prioritisation of screening, the focus of ASReview LAB, is not provided by our tool.}
+\caption{Comparison with related tools (checked 13 December 2026). \yes{} = offered; \partly{} = partly offered (free tier or premium only, R/Shiny interface launched from code, fixed or exact-field matching, automatic hiding of duplicates without pair review, generic flow chart rather than the PRISMA 2020 template); \no{} = not offered or not documented in the cited source. No-ID match: detects duplicates that share no DOI or PMID. Agreement: reports an agreement statistic between screeners. Script/API: steps can be run from code (R for revtools, metagear, ASySD and PRISMA2020). Machine-learning prioritisation of screening (ASReview LAB) is not provided by our tool.}
 \label{tab:comparison}
 \end{table}
 
@@ -137,15 +168,13 @@ EndNote \cite{bramer2016} & \no & \no & \yes & \yes & \no & \no & \no & \no \\
 
 \subsection{Software architecture}
 
-The software is a Python package, \texttt{review\_assistant}, organised in two layers (Fig.~\ref{fig:architecture}). The core layer contains plain functions that work on pandas data frames \cite{mckinney2010} and import nothing from the interface, so every step can be used and tested without the GUI. The GUI layer, \texttt{review\_assistant.gui}, is a CustomTkinter \cite{customtkinter} window with five tabs: Import, Duplicates, Agreement, PRISMA and Export. All tabs read from and write to a single \texttt{SessionState} dataclass, which holds the imported records, the candidate duplicate pairs, the user's review decisions, both reviewers' screening decisions, the agreement statistics, the PRISMA counts and the settings. Because there is one shared state, the Export tab can always write a complete report of what the other tabs have done.
-
-Duplicate detection compares every pair of records and can take several seconds on large exports, so it runs in a worker thread. The window checks the thread with Tkinter's \texttt{after()} polling and shows an indeterminate progress bar, so the interface never freezes. The PRISMA diagram is a Matplotlib \cite{hunter2007} figure embedded in the window with \texttt{FigureCanvasTkAgg}; the same function saves it as PNG or PDF.
+The Python package, \texttt{review\_assistant}, has two layers (Fig.~\ref{fig:architecture}). The core layer contains plain functions that work on pandas data frames \cite{mckinney2010} and import nothing from the interface, so every step can be scripted and tested without the GUI. The GUI layer is a CustomTkinter \cite{customtkinter} window with five tabs (Import, Duplicates, Agreement, PRISMA, Export) that read from and write to one \texttt{SessionState} dataclass holding the records, duplicate pairs, review decisions, screening decisions, agreement statistics, PRISMA counts and settings. Because there is one shared state, the Export tab can always write a complete report. Duplicate detection runs in a worker thread that the window polls with Tkinter's \texttt{after()}, so the interface never freezes. The PRISMA diagram is a Matplotlib \cite{hunter2007} figure embedded with \texttt{FigureCanvasTkAgg}.
 
 \begin{figure}[!t]
 \centering
 \begin{tikzpicture}[
   font=\footnotesize,
-  box/.style={draw, rounded corners=2pt, align=center, minimum height=0.8cm, text width=1.9cm, font=\scriptsize, fill=white},
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=0.8cm, text width=1.9cm, fill=white, font=\scriptsize},
   state/.style={draw, rounded corners=2pt, align=center, fill=blue!7, text width=10.6cm, minimum height=0.9cm},
   arr/.style={-{Stealth[length=2mm]}, thick, gray!70!black}]
 \node[box] (imp) {Import tab};
@@ -153,7 +182,7 @@ Duplicate detection compares every pair of records and can take several seconds 
 \node[box, right=0.12cm of dup] (agr) {Agreement tab};
 \node[box, right=0.12cm of agr] (pri) {PRISMA tab};
 \node[box, right=0.12cm of pri] (exp) {Export tab};
-\node[state, below=0.6cm of agr] (st) {\textbf{SessionState} (dataclass): records, duplicate pairs, review decisions,\\ screening decisions, kappa, PRISMA counts, settings and seed};
+\node[state, below=0.6cm of agr] (st) {\textbf{SessionState} (dataclass): records, duplicate pairs, review decisions,\\ screening decisions, agreement statistics, PRISMA counts, settings};
 \foreach \t in {imp,dup,agr,pri,exp} \draw[arr, <->] (\t.south) -- (\t.south |- st.north);
 \node[box, below=1.9cm of imp] (c1) {\texttt{importers}\\ \texttt{cleaning}\\ \texttt{record\_ids}};
 \node[box, below=1.9cm of dup] (c2) {\texttt{duplicates}\\ \texttt{review\_queue}};
@@ -172,94 +201,126 @@ Duplicate detection compares every pair of records and can take several seconds 
 
 \subsection{Software functionalities}
 
-\textbf{Import and cleaning.} Three importers read PubMed MEDLINE/NBIB text, Scopus CSV and Web of Science tagged text exports into one table with the same fields: record ID, title, authors, year, journal, DOI, PMID, abstract and source database. Titles are normalised (case, punctuation and spacing), and DOIs and PMIDs are cleaned of prefixes and URLs before comparison. Each record receives an internal identifier, so that two copies of the same paper can be tracked separately. Files that cannot be read, or that contain no records, are rejected with a message that names the file and the expected format.
+\textbf{Import and cleaning.} Importers read PubMed MEDLINE/NBIB, Scopus CSV, Web of Science tagged text and RIS files into one table (record ID, title, authors, year, journal, DOI, PMID, abstract, source). Titles are normalised for case, punctuation and spacing, DOIs and PMIDs are stripped of prefixes, and authors are reduced to surname and first initial, so that variants and transliterations such as ``Al-Khoury, Rami'' and ``Al-Khoury R.'' match. Empty or malformed files are rejected with a message naming the file and the expected format.
 
-\textbf{Duplicate detection.} Every pair of records is compared, and title similarity is measured with RapidFuzz \cite{rapidfuzz} on a 0--100 scale. Pairs are classified into four groups rather than a simple yes or no:
+\textbf{Duplicate detection.} To avoid comparing all $n(n-1)/2$ pairs, records are compared only within blocks: the same DOI, the same PMID, or the same first author with publication years within one year (e-pub versus print). Records with different DOIs are also compared when length and character-count bounds show that their titles could reach the review threshold, to catch identifier conflicts. Title similarity is the RapidFuzz \cite{rapidfuzz} ratio on a 0--100 scale. Pairs fall into four groups:
 \begin{itemize}
-\item \emph{Confirmed duplicate}: same DOI or PMID and identical cleaned title. These are removed automatically, keeping one record per group.
-\item \emph{Identifier conflict}: the identifiers and titles disagree, for example two different DOIs on highly similar titles.
-\item \emph{Likely duplicate}: no shared identifier, title similarity $\geq$ 95, same year and same first author.
-\item \emph{Uncertain}: as above with title similarity $\geq$ 80.
+\item \emph{Confirmed duplicate}: same DOI or PMID and identical cleaned title; removed automatically, keeping one record per group.
+\item \emph{Identifier conflict}: identifiers and titles disagree, for example different DOIs on highly similar titles.
+\item \emph{Likely duplicate}: no shared identifier, title similarity $\geq$ the likely threshold (default 95), years within one year and the same first author.
+\item \emph{Uncertain}: as above with similarity $\geq$ the review threshold (default 80).
 \end{itemize}
-Only confirmed duplicates are removed without the user's input. The other three groups appear in the Duplicates tab side by side, and the user marks each pair as the same paper or different papers. Similar titles alone never cause removal, because two papers such as studies of breast and lung cancer detection can differ by a single word. The two thresholds are fixed at 80 and 95 in this version and are saved with the settings of each session.
+Only confirmed duplicates are removed without the user's input; the other groups are shown side by side for a \emph{same} or \emph{different} decision. Both thresholds can be changed in the Duplicates tab, are saved between sessions and are recorded in the session report; Section~\ref{sec:benchmark} shows how they were chosen.
 
-\textbf{Two-reviewer agreement.} The software writes an Excel workbook with one sheet per reviewer listing every remaining record. Each reviewer completes it independently. When the two forms are loaded, they are matched by record ID, and the tool reports the number of records, observed agreement, agreement expected by chance, Cohen's kappa \cite{cohen1960} with the Landis and Koch label \cite{landis1977}, and the list of records on which the reviewers disagreed.
+\textbf{Two-reviewer agreement.} The tool writes an Excel workbook with one sheet per reviewer. When both completed sheets are loaded, they are matched by record ID and the tool reports observed and chance agreement, Cohen's kappa \cite{cohen1960} with the Landis and Koch label \cite{landis1977} and an approximate 95\% confidence interval from Cohen's large-sample standard error, the prevalence- and bias-adjusted kappa (PABAK) \cite{byrt1993}, Gwet's AC1 \cite{gwet2008}, and the records on which the reviewers disagreed. PABAK and AC1 are reported because inclusion rates in screening are often extreme, which makes kappa low despite high agreement (the kappa paradox).
 
-\textbf{PRISMA 2020 diagram.} The PRISMA tab fills in the counts it already knows from the session (records identified, duplicates removed, records excluded at screening) and asks the user only for counts that happen outside the software, such as reports not retrieved and full-text exclusions. The remaining boxes are calculated, checked for consistency (no negative or impossible counts), and drawn.
+\textbf{PRISMA 2020 diagram.} The PRISMA tab pre-fills the records from each database, the duplicates removed and the records excluded by both reviewers, and asks only for counts that arise outside the software: records from registers, records removed by automation tools or for other reasons, reports not retrieved, and full-text exclusions with optional reasons. The remaining boxes are calculated and checked for consistency. The diagram follows the official PRISMA 2020 template for new reviews \cite{page2021}: phase labels on the left, the main flow in the centre, removed and excluded records in side boxes, and an optional ``other methods'' arm for websites, organisations and citation searching. It is saved as PNG (300 dpi) or PDF.
 
-\textbf{Export and reproducibility.} The Export tab saves (i) the deduplicated record list as CSV, (ii) a JSON session report and (iii) a Python script. The report lists the files loaded, the settings, every count, all duplicate pairs with the user's decisions, the agreement results, the PRISMA counts, and the Python, package and operating-system versions. The script imports the same files, applies the same review decisions, recomputes the agreement and redraws the PRISMA diagram using the package functions, so a reader can repeat the session without the GUI. Settings, including a global random seed (2026 by default), are stored in a JSON file in the user's home folder and reloaded at start-up. The current pipeline is deterministic; the seed is recorded so that any future random step remains repeatable.
+\textbf{Export and reproducibility.} The Export tab saves the deduplicated records as CSV, a JSON session report (files, settings, all counts, duplicate pairs with decisions, agreement statistics, PRISMA counts, and Python, package and operating-system versions) and a Python script that re-imports the same files, applies the same decisions, recomputes the agreement and redraws the diagram without the GUI.
+
+\subsection{Availability, installation and testing}
+
+The package is on PyPI (\texttt{pip install reviewbuddy}, then \texttt{reviewbuddy} to start the application). Version 1.0.0 was released as Systematic Review Assistant; the tool was renamed because that name is close to the earlier Systematic Review Assistant-Deduplication Module \cite{rathbone2015}. Standalone Windows and macOS applications are built by a GitHub Actions workflow for each release; the macOS application is not notarised, so on first launch it is opened with right-click and \emph{Open}. A second workflow runs 91 pytest tests on Windows, Linux and macOS for every push, and line coverage of the core modules is 93\%. The release is archived on Zenodo \cite{zenodo}.
 
 \subsection{Sample code}
 
-Every step of the GUI is available as a function. The following lines (imports omitted) reproduce the core of a session:
+Every GUI step is available as a function (imports omitted):
 
 \begin{lstlisting}
 papers = assign_unique_ids(pd.concat(
     [import_pubmed("real_pubmed.nbib"), import_scopus("simulated_scopus.csv")],
     ignore_index=True))
-matches = detect_duplicates(papers)
+matches = detect_duplicates(papers, settings={"title_similarity_review": 80,
+                                              "title_similarity_likely": 95})
 clean, removed = remove_confirmed_duplicates(papers, matches)
-decisions = combine_reviewers(read_reviewer_decisions("reviewer_1.xlsx"),
-                              read_reviewer_decisions("reviewer_2.xlsx"))
-kappa = calculate_agreement(decisions)["cohens_kappa"]
+agreement = calculate_agreement(combine_reviewers(
+    read_reviewer_decisions("reviewer_1.xlsx"), read_reviewer_decisions("reviewer_2.xlsx")))
 counts = complete_prisma_counts(identified=len(papers), duplicates_removed=removed,
-                                records_excluded=1, reports_not_retrieved=3,
-                                full_text_excluded=1)
+    records_excluded=1, reports_not_retrieved=3, full_text_excluded=1,
+    sources={"PubMed": 10, "Scopus": 5})
 draw_prisma_diagram(counts, "prisma.png")
 \end{lstlisting}
-
-%% ---------------------------------------------------------------
-\section{Availability and installation}
-\label{sec:availability}
-
-The package is published on PyPI. On Python 3.10 or later it is installed and started with:
-
-\begin{lstlisting}[language=bash, frame=none]
-pip install systematic-review-assistant
-systematic-review-assistant
-\end{lstlisting}
-
- Users without Python can download a standalone Windows executable or macOS application from the GitHub release page; these are built with PyInstaller by a GitHub Actions workflow each time a release is published. A second workflow runs the test suite (63 pytest tests covering the importers, cleaning, duplicate detection, agreement, PRISMA counts, report and script export) on Windows and Linux for every push. Line coverage of the core modules (GUI excluded), measured with coverage.py, is 92\%. The repository contains the README with installation steps and screenshots, a step-by-step user guide, the sample data, a changelog, a citation file and the MIT license.
 
 %% ---------------------------------------------------------------
 \section{Illustrative examples}
 \label{sec:examples}
 
-Both case studies use public bibliographic metadata. OpenAlex records \cite{priem2022} are released under the CC0 public-domain dedication \cite{openalexlicense}. PubMed records are courtesy of the U.S. National Library of Medicine and are redistributed under the NLM terms and conditions \cite{nlmterms}; their abstracts remain the copyright of the original publishers. The Scopus- and Web of Science-format sample files were created by the authors and are released with the code under the MIT License. Inputs, outputs and reports are in the \texttt{case\_study\_1/} and \texttt{case\_study\_2/} folders.
+All inputs, scripts and outputs are in the \texttt{reproduce/} folder of the tagged release; \texttt{reproduce\_case\_studies.py} recomputes the reported numbers.
 
-\subsection{Case study 1: duplicate detection against labelled pairs}
+\subsection{Case study 1: deduplication benchmark, thresholds and run time}
+\label{sec:benchmark}
 
-Ten PubMed records were selected, and each title was searched in OpenAlex, giving 49 OpenAlex records and 59 records in total. Every PubMed--OpenAlex candidate pair (49 pairs) was labelled by hand as a duplicate or not, using DOI and PMID and a review of the publication metadata. Ten pairs were true duplicates and 39 were different publications. The detector found all 10 duplicates and flagged none of the 39 non-duplicates (precision, recall and F1-score all 100\%), and it reported no pairs outside the labelled set.
+We used two labelled datasets released with ASySD \cite{hair2023,asysddata}. Accuracy was measured on the Diabetes dataset (1,845 records from several databases, 584 unique publications and 1,261 duplicate copies) with ASySD's group-based method: a publication is a false positive if all its copies were removed and each extra copy kept is a false negative. We compared our automatic removal with ASySD's recorded output and with the original human deduplication (Table~\ref{tab:benchmark}).
 
-This perfect score should be read with care. All ten true duplicates shared both DOI and PMID, so they were found by the identifier rule, which is the easiest case. The OpenAlex records in this sample had no author or year fields, so the fuzzy-title rules, which require a matching year and first author, could not be tested. The result shows that identifier matching is correct and that similar titles with different identifiers are not removed; it does not show how the tool performs on records without identifiers. Testing on real multi-database exports with missing DOIs is needed.
+\begin{table}[!h]
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method & Removed & Precision & Recall & F1 \\
+\midrule
+This work (automatic step) & 859 & 1.000 & 0.681 & 0.810 \\
+ASySD (recorded output) & 1,259 & 1.000 & 0.998 & 0.999 \\
+Human reviewers & 896 & 0.997 & 0.708 & 0.828 \\
+\bottomrule
+\end{tabular}
+\caption{Deduplication accuracy on the ASySD Diabetes dataset (1,845 records), group-based metrics.}
+\label{tab:benchmark}
+\end{table}
+
+The automatic step never removed a unique publication, but it removed only 68\% of the duplicates, about the same as the original human reviewers and well below ASySD. This is the intended trade-off: a further 1,557 pairs (838 likely duplicates, 664 identifier conflicts and 55 uncertain pairs) were sent to the user rather than removed. To show what review adds and to justify the thresholds, we swept the review threshold from 70 to 100 (Table~\ref{tab:sweep}). For each value we report the number of pairs sent for review, the share of them that are true duplicates, and group-based precision and recall if the user accepts every flagged pair or decides every flagged pair correctly. Correct review raised recall from 0.681 to 0.991 for review thresholds from 70 to 90, and to 0.988 and 0.984 at 95 and 100. Raising the threshold from 70 to 80 removed 15\% of the pairs to review (1,830 to 1,557) with no loss of recall. A threshold of 90 would remove a further 7\% with the same recall on this dataset, but we keep 80 as a conservative default because the benchmark's duplicates mostly have near-identical titles, and the value can be changed in the application. Even at 80, only 60\% of flagged pairs were true duplicates, so review still takes effort. For the likely threshold (review threshold fixed at 80), 95 was the lowest value tested at which every pair labelled \emph{likely duplicate} was a true duplicate (838 of 838), compared with 12 false pairs at 90 and 48 at 80.
+
+\begin{table}[!h]
+\centering
+\small
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}cccccc@{}}
+\toprule
+Review threshold & Pairs to review & Review precision & Recall (accept all) & Precision (accept all) & Recall (correct review) \\
+\midrule
+70 & 1,830 & 0.507 & 0.991 & 0.930 & 0.991 \\
+75 & 1,633 & 0.568 & 0.991 & 0.941 & 0.991 \\
+\textbf{80} & \textbf{1,557} & \textbf{0.596} & \textbf{0.991} & \textbf{0.946} & \textbf{0.991} \\
+85 & 1,490 & 0.623 & 0.991 & 0.950 & 0.991 \\
+90 & 1,442 & 0.644 & 0.991 & 0.952 & 0.991 \\
+95 & 1,399 & 0.658 & 0.988 & 0.954 & 0.988 \\
+100$^{*}$ & 1,346 & 0.669 & 0.984 & 0.958 & 0.984 \\
+\bottomrule
+\end{tabular}}
+\caption{Review-threshold sweep on the ASySD Diabetes dataset (likely threshold 95; $^{*}$likely threshold 100). Automatic recall is 0.681 at every threshold because only confirmed duplicates are removed automatically. Review precision: share of flagged pairs that are true duplicates. Accept all: the user accepts every flagged pair. Correct review: the user decides every flagged pair correctly (an upper bound, not measured with real reviewers). The default is in bold.}
+\label{tab:sweep}
+\end{table}
+
+Run time was measured on nested random subsets of the ASySD Depression dataset (79,880 records) on a laptop (Intel Core i7-13700H, 16 GB RAM, Windows, Python 3.13). Detection took 0.5\,s for 1,000 records, 15.6\,s for 5,000 and 209\,s for 20,000. Blocking makes 20,000 records feasible, but run time still grows faster than linearly, and because the subsets were random they contained few duplicates (159 removed at 20,000), so the times are a lower bound for searches with heavy overlap.
+
+An earlier 49-pair PubMed--OpenAlex sample is kept in the repository only as a check of the identifier rule: when that evaluation file was built, the OpenAlex author, year and journal fields were left empty by mistake (an error in our data preparation, not an OpenAlex limitation), so the fuzzy rules could not be tested on it.
 
 \subsection{Case study 2: two-reviewer screening and PRISMA diagram}
 
-The ten PubMed records, together with five Scopus-format copies of them created to test cross-database matching, were imported (15 records). The tool removed the five copies, leaving 10 records. Two of the authors screened them independently against a pilot question: original clinical studies that use artificial intelligence or machine learning for detection, diagnosis, prediction or monitoring. Reviewer~1 included 8 records and Reviewer~2 included 9. They agreed on 9 of 10 records (90\%); agreement expected by chance was 0.74 and Cohen's kappa was 0.615 (``substantial'' \cite{landis1977}). Both excluded a review article (P0006), and the tool flagged the one disagreement (P0010) for discussion.
+Ten PubMed records and five Scopus-format copies of them, created by the authors to test cross-database matching, were imported (15 records); the five copies were removed. Two authors screened the 10 records independently for original clinical studies using artificial intelligence or machine learning for detection, diagnosis, prediction or monitoring. One reviewer included 8 records and the other 9. They agreed on 9 of 10 (90\%); chance agreement was 0.74 and Cohen's kappa 0.62 (``substantial'' \cite{landis1977}), but its 95\% confidence interval ($-0.10$ to $1.00$) shows how little 10 records can establish. Because most records were included, PABAK (0.80) and AC1 (0.87) were higher than kappa, an example of the kappa paradox. The tool flagged the one disagreement (P0010) for discussion (Fig.~\ref{fig:agreement}).
 
-Nine reports were sought for full text: the eight records both reviewers included and P0010, carried forward to settle the disagreement. Full texts for three records could not be retrieved. Of the six assessed, P0010 was excluded because it used machine learning to find associated molecular features rather than to build a clinical prediction or detection model, and five provisionally met the criteria. Entering these counts produced the diagram in Fig.~\ref{fig:prisma}. The diagram is interim: the three missing full texts could change the final number of included studies, and the record set was chosen to demonstrate the software rather than retrieved by a full systematic search.
+Nine reports were sought for full text (the eight included by both reviewers and P0010); three could not be retrieved. Of the six assessed, P0010 was excluded because it used machine learning to find molecular features rather than to build a clinical prediction or detection model, and five met the criteria. Fig.~\ref{fig:prisma} shows the resulting diagram. It is interim, since the missing full texts could change the result, and the records were chosen to demonstrate the software rather than found by a full search.
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.62\textwidth, trim=60 0 60 0, clip]{figures/prisma_case_study_2.png}
-\caption{PRISMA 2020 flow diagram produced by the software for case study 2 (interim; three full texts not retrieved).}
-\label{fig:prisma}
+\includegraphics[width=\textwidth]{figures/agreement_tab.png}
+\caption{Agreement tab after both screening forms are loaded (case study 2).}
+\label{fig:agreement}
 \end{figure}
 
 \begin{figure}[!t]
 \centering
-\screenshot{figures/03_agreement.png}{0.9\textwidth}
-\caption{Agreement tab. After the two reviewers' forms are loaded, the tool shows Cohen's kappa, the observed and chance agreement, and the records on which the reviewers disagreed.}
-\label{fig:gui}
+\includegraphics[width=0.75\textwidth]{figures/prisma_case_study_2.png}
+\caption{PRISMA 2020 flow diagram produced by the software for case study 2 (interim; three full texts not retrieved).}
+\label{fig:prisma}
 \end{figure}
 
 %% ---------------------------------------------------------------
 \section{Impact}
 \label{sec:impact}
 
-The steps before screening are slow, error-prone and rarely documented well enough to be repeated. Systematic Review Assistant brings them into one offline application that needs no programming, which suits medical students, residents and researchers, and review data that cannot be uploaded to web services.
+The steps before screening are slow, error-prone and rarely documented well enough to be repeated. \toolname{} brings them into one offline application that needs no programming, which suits medical students, residents and researchers, and data that cannot be uploaded.
 
-To measure its effect, we ran a usability study with 12 people who take part in systematic reviews: 5 residents, 3 medical students, 3 researchers and 1 student. Seven had worked on more than two reviews, three on one review and two on none. Each participant removed duplicates from the same 15 records used in case study 2 (10 PubMed records and 5 Scopus-format copies) twice: once by hand in a spreadsheet and once with the application. A researcher timed both tasks, and participants then rated the application with the System Usability Scale (SUS) \cite{brooke1996}. Participation was voluntary, and only role, review experience, task times and questionnaire answers were recorded. The data and analysis script are in the \texttt{user\_study/} folder.
+We ran a usability study with 17 volunteers from the authors' personal networks who take part in systematic reviews (8 residents, 3 medical students, 3 students and 3 researchers); 9 had worked on more than two reviews, 4 on one or two and 4 on none. Each participant removed duplicates from the 15 records of case study 2 (five duplicate pairs) twice, once by hand in a spreadsheet and once with the application. Nine did the manual task first and eight used the application first. A researcher timed both tasks and participants then completed the System Usability Scale (SUS) \cite{brooke1996}. Data and analysis are in the \texttt{reproduce/user\_study/} folder.
 
 \begin{table}[!h]
 \centering
@@ -268,47 +329,61 @@ To measure its effect, we ran a usability study with 12 people who take part in 
 \toprule
 Measure & By hand & With the application \\
 \midrule
-Time to remove duplicates (s) & 344.9 $\pm$ 72.4 (245--523) & 53.8 $\pm$ 8.5 (45--68) \\
-Duplicate pairs found (of 5) & 4.2 $\pm$ 0.8 (3--5) & 5.0 $\pm$ 0.0 (5--5) \\
-SUS score (0--100) & -- & 81.0 $\pm$ 8.9 (67.5--95.0) \\
+Time, all participants (s) & 325.9 $\pm$ 68.5 & 54.2 $\pm$ 7.7 \\
+Time, manual task first (n = 9) (s) & 336.9 $\pm$ 75.7 & 49.7 $\pm$ 4.6 \\
+Time, application first (n = 8) (s) & 313.6 $\pm$ 62.0 & 59.4 $\pm$ 7.3 \\
+Duplicate pairs found (of 5) & 4.1 $\pm$ 0.8 & 5.0 $\pm$ 0.0 \\
+SUS score (0--100) & -- & 81.9 $\pm$ 7.6 \\
 \bottomrule
 \end{tabular}
-\caption{Usability study results (n = 12). Values are mean $\pm$ SD (range).}
+\caption{Usability study results (n = 17). Values are mean $\pm$ SD.}
 \label{tab:usability}
 \end{table}
 
-With the application, participants finished in under a minute on average, saving 291.1 $\pm$ 69.5 seconds per task, or 84.4\% of the time needed by hand (Table~\ref{tab:usability}). The application found all five duplicate pairs for every participant, while participants working by hand missed at least one pair in 7 of 12 cases. The mean SUS score of 81.0 is well above the commonly used average of 68 \cite{sauro2011}, and 9 of the 12 participants scored above it.
+The application reduced task time by 83.4\% overall (Table~\ref{tab:usability}). The saving was similar whether participants used the application first (81.1\%) or second (85.3\%), so it is not explained by familiarity with the records. Every participant found all five pairs with the application, compared with 4.1 on average by hand. The mean SUS score of 81.9 is above the commonly used average of 68 \cite{sauro2011}, and 14 of 17 participants scored above it. The task was small and its duplicates had identical titles, so these numbers show the benefit of automating clerical work rather than accuracy on hard duplicates, which case study 1 addresses.
 
-Beyond deduplication, the tool supports steps that are usually done with separate tools or by hand calculation. In case study 2 it computed the screeners' agreement directly from their completed forms and drew the matching PRISMA diagram. Because each session can be exported as a report and as a runnable script, a review team can show exactly how its numbers were obtained, which addresses a common criticism of point-and-click tools. Because the core is a separate Python package, the same functions can be used in other software, in teaching, or in pipelines that combine our deduplication with machine-learning screening in ASReview.
+Beyond deduplication, the tool computes screener agreement directly from completed forms, with statistics that remain informative when inclusion rates are extreme, and draws the matching PRISMA diagram. Because each session can be exported as a report and a runnable script, a team can show how its numbers were obtained, which addresses a common criticism of point-and-click tools. The separate core package can be reused in teaching or combined with machine-learning screening in ASReview.
 
-The tool also opens practical research questions: how often duplicates without shared identifiers occur in real multi-database searches, how agreement between screeners changes as screening rules are refined, and how much documenting each step improves the reproducibility of published flow diagrams. The software was released recently, so it has no record yet of use in published reviews or of download numbers; the study above is the first evidence of its use.
+The tool also supports new questions: how often duplicates without shared identifiers occur in real multi-database searches, how agreement changes as screening rules are refined, and whether documenting each step improves the reproducibility of published flow diagrams. The software was released recently, so it has no record yet of use in published reviews.
 
 %% ---------------------------------------------------------------
 \section{Conclusions}
 \label{sec:conclusions}
 
-Systematic Review Assistant combines multi-database import, confidence-graded deduplication with user review, two-reviewer agreement and PRISMA 2020 diagrams in a free, offline desktop application with a reusable Python core, and it exports every session as a report and a runnable script. In a first usability study it cut deduplication time by 84\% and reached a SUS score of 81.
+\toolname{} combines multi-database import, blocked fuzzy deduplication with user review, two-reviewer agreement with kappa, PABAK and AC1, and the official PRISMA 2020 diagram in a free, offline desktop application with a reusable Python core, and exports every session as a report and a runnable script. On a public benchmark its automatic step removed no unique publication but only 68\% of duplicates, with the rest sent to the user, and in a 15-record task it reduced deduplication time by 83\%.
 
-The tool has clear limitations. Duplicate detection compares every pair of records, so very large exports (tens of thousands of records) will be slow. Case study 1 tested only identifier-based matches, and the fuzzy-title rules still need evaluation on real records without DOIs. Screening decisions are collected through Excel forms rather than inside the application, the tool supports exactly two reviewers, and it does not offer machine-learning prioritisation. The PRISMA diagram covers the main database arm and not other sources such as registers or citation searching. The usability study was small, recruited through the authors' university, used duplicates with identical titles, and most participants did the manual task first. Future work includes faster blocking for large datasets, RIS and Embase import, screening inside the application, support for more than two reviewers, and a larger evaluation on real search exports from ongoing reviews.
+The tool has limitations. Automatic recall is far below ASySD, the gain from user review was estimated rather than measured with real reviewers, and the thresholds were tuned on one benchmark. Run time grows faster than linearly and reaches minutes at 20,000 records. Screening decisions are collected through Excel forms, only two reviewers are supported, and there is no machine-learning prioritisation. The usability study was small, its participants knew the authors and may have rated the application favourably, it used easy duplicates, and it was not fully counterbalanced. The macOS application is not notarised. Future work includes higher automatic recall, faster blocking with vectorised similarity, Embase import, screening and more than two reviewers (Fleiss' kappa) inside the application, and evaluation on search exports from ongoing reviews.
 
 %% ---------------------------------------------------------------
 \section*{CRediT authorship contribution statement}
 
-\textbf{Lynn Akil:} Software (graphical interface, file checks, agreement form reading, PRISMA pre-filling, session report and script export, packaging and release), Investigation (usability study), Formal analysis, Writing -- original draft, Writing -- review \& editing, Project administration.
-\textbf{Angelina El Zaghir:} Software (importers, cleaning, record identifiers, duplicate detection, exports), Validation (case study 1), Data curation, Writing -- original draft.
+\textbf{Lynn Akil:} Software (graphical interface, file checks, agreement form reading, PRISMA tab, session report and script export, packaging and release), Investigation (usability study), Formal analysis, Writing -- original draft, Writing -- review \& editing, Project administration.
+\textbf{Angelina El Zaghir:} Software (importers, cleaning, record identifiers, duplicate detection and blocking, exports), Validation (case study 1, benchmark), Data curation, Writing -- original draft.
 \textbf{Ghida El Bizri:} Software (agreement statistics, PRISMA counts and diagram, settings and run metadata, continuous integration), Investigation (case study 2), Writing -- original draft.
 
 \section*{Declaration of competing interest}
 
 The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 
+\section*{Funding}
+
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Ethics statement}
+
+No institutional ethics approval was sought. The usability study was an informal evaluation of software usability carried out as part of a university course project; it collected no health or other sensitive personal data. Participants were adult volunteers from the authors' personal networks (relatives, friends and classmates, most of them residents or medical students) and gave verbal informed consent. Only participant codes, role, review experience, task times, duplicates found and questionnaire answers were recorded.
+
+\section*{Data availability}
+
+The ASySD benchmark datasets are available from the ASySD Open Science Framework project \cite{asysddata}. OpenAlex records are released under the CC0 public-domain dedication \cite{openalexlicense}. PubMed records are courtesy of the U.S. National Library of Medicine and are redistributed under the NLM terms and conditions \cite{nlmterms}; their abstracts remain the copyright of the original publishers. The Scopus- and Web of Science-format sample files were created by the authors and are released under the MIT License. The usability study data (participant codes only) and all scripts are in the \texttt{reproduce/} folder of the repository \cite{zenodo}.
+
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
 
-During the preparation of this work the authors used Claude (Anthropic) to help draft and edit the text. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
+During the preparation of this work the authors used Claude (Anthropic) to help draft and edit the text and code. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
 
 \section*{Acknowledgements}
 
-We thank the participants of the usability study for their time, and the instructor of the Python for Data Science course at the Lebanese American University for guidance.
+We thank the participants of the usability study, and the instructor of the Python for Data Science course at the Lebanese American University for detailed comments on an earlier version.
 
 %% ---------------------------------------------------------------
 \begin{thebibliography}{00}
@@ -321,73 +396,65 @@ We thank the participants of the usability study for their time, and the instruc
 
 \bibitem{mckeown2021} S. McKeown, Z.M. Mir, Considerations for conducting systematic reviews: evaluating the performance of different methods for de-duplicating references, Syst. Rev. 10 (2021) 38. \url{https://doi.org/10.1186/s13643-021-01583-y}
 
+\bibitem{rathbone2015} J. Rathbone, M. Carter, T. Hoffmann, P. Glasziou, Better duplicate detection for systematic reviewers: evaluation of Systematic Review Assistant-Deduplication Module, Syst. Rev. 4 (2015) 6. \url{https://doi.org/10.1186/2046-4053-4-6}
+
 \bibitem{cohen1960} J. Cohen, A coefficient of agreement for nominal scales, Educ. Psychol. Meas. 20 (1960) 37--46. \url{https://doi.org/10.1177/001316446002000104}
-
-\bibitem{vandeschoot2021} R. van de Schoot, J. de Bruin, R. Schram, et al., An open source machine learning framework for efficient and transparent systematic reviews, Nat. Mach. Intell. 3 (2021) 125--133. \url{https://doi.org/10.1038/s42256-020-00287-7}
-
-\bibitem{asreview3} ASReview LAB, version 3 release notes, Python Package Index. \url{https://pypi.org/project/asreview/} (accessed 8 December 2026).
-
-\bibitem{ouzzani2016} M. Ouzzani, H. Hammady, Z. Fedorowicz, A. Elmagarmid, Rayyan---a web and mobile app for systematic reviews, Syst. Rev. 5 (2016) 210. \url{https://doi.org/10.1186/s13643-016-0384-4}
-
-\bibitem{rayyanguide} University of Mississippi Libraries, Systematic reviews: Rayyan. \url{https://guides.lib.olemiss.edu/systematicreviews/software-rayyan-ai} (accessed 8 December 2026).
-
-\bibitem{covidence} Covidence systematic review software, Veritas Health Innovation, Melbourne, Australia. \url{https://www.covidence.org} (accessed 8 December 2026).
-
-\bibitem{kellermeyer2018} L. Kellermeyer, B. Harnke, S. Knight, Covidence and Rayyan, J. Med. Libr. Assoc. 106 (2018) 580--583. \url{https://doi.org/10.5195/jmla.2018.513}
-
-\bibitem{haddaway2022} N.R. Haddaway, M.J. Page, C.C. Pritchard, L.A. McGuinness, PRISMA2020: An R package and Shiny app for producing PRISMA 2020-compliant flow diagrams, with interactivity for optimised digital transparency and Open Synthesis, Campbell Syst. Rev. 18 (2022) e1230. \url{https://doi.org/10.1002/cl2.1230}
 
 \bibitem{hair2023} K. Hair, Z. Bahor, M. Macleod, J. Liao, E.S. Sena, The Automated Systematic Search Deduplicator (ASySD): a rapid, open-source, interoperable tool to remove duplicate citations in biomedical systematic reviews, BMC Biol. 21 (2023) 189. \url{https://doi.org/10.1186/s12915-023-01686-z}
 
+\bibitem{forbes2024} C. Forbes, H. Greenwood, M. Carter, J. Clark, Automation of duplicate record detection for systematic reviews: Deduplicator, Syst. Rev. 13 (2024) 206. \url{https://doi.org/10.1186/s13643-024-02619-9}
+
+\bibitem{borissov2022} N. Borissov, Q. Haas, B. Minder, D. Kopp-Heim, M. von Gernler, H. Janka, D. Teodoro, P. Amini, Reducing systematic review burden using Deduklick: a novel, automated, reliable, and explainable deduplication algorithm to foster medical research, Syst. Rev. 11 (2022) 172. \url{https://doi.org/10.1186/s13643-022-02045-9}
+
+\bibitem{zotero} Zotero, Duplicate detection. \url{https://www.zotero.org/support/duplicate_detection} (accessed 13 December 2026).
+
+\bibitem{westgate2019} M.J. Westgate, revtools: An R package to support article screening for evidence synthesis, Res. Synth. Methods 10 (2019) 606--614. \url{https://doi.org/10.1002/jrsm.1374}
+
+\bibitem{lajeunesse2016} M.J. Lajeunesse, Facilitating systematic reviews, data extraction and meta-analysis with the metagear package for R, Methods Ecol. Evol. 7 (2016) 323--330. \url{https://doi.org/10.1111/2041-210X.12472}
+
+\bibitem{vandeschoot2021} R. van de Schoot, J. de Bruin, R. Schram, et al., An open source machine learning framework for efficient and transparent systematic reviews, Nat. Mach. Intell. 3 (2021) 125--133. \url{https://doi.org/10.1038/s42256-020-00287-7}
+
+\bibitem{asreview3} ASReview LAB, version 3 release notes, Python Package Index. \url{https://pypi.org/project/asreview/} (accessed 13 December 2026).
+
+\bibitem{ouzzani2016} M. Ouzzani, H. Hammady, Z. Fedorowicz, A. Elmagarmid, Rayyan---a web and mobile app for systematic reviews, Syst. Rev. 5 (2016) 210. \url{https://doi.org/10.1186/s13643-016-0384-4}
+
+\bibitem{rayyanguide} University of Mississippi Libraries, Systematic reviews: Rayyan. \url{https://guides.lib.olemiss.edu/systematicreviews/software-rayyan-ai} (accessed 13 December 2026).
+
+\bibitem{covidence} Covidence systematic review software, Veritas Health Innovation, Melbourne, Australia. \url{https://www.covidence.org} (accessed 13 December 2026).
+
+\bibitem{kellermeyer2018} L. Kellermeyer, B. Harnke, S. Knight, Covidence and Rayyan, J. Med. Libr. Assoc. 106 (2018) 580--583. \url{https://doi.org/10.5195/jmla.2018.513}
+
+\bibitem{kohl2018} C. Kohl, E.J. McIntosh, S. Unger, N.R. Haddaway, S. Kecke, J. Schiemann, R. Wilhelm, Online tools supporting the conduct and reporting of systematic reviews and systematic maps: a case study on CADIMA and review of existing tools, Environ. Evid. 7 (2018) 8. \url{https://doi.org/10.1186/s13750-018-0115-5}
+
+\bibitem{haddaway2022} N.R. Haddaway, M.J. Page, C.C. Pritchard, L.A. McGuinness, PRISMA2020: An R package and Shiny app for producing PRISMA 2020-compliant flow diagrams, with interactivity for optimised digital transparency and Open Synthesis, Campbell Syst. Rev. 18 (2022) e1230. \url{https://doi.org/10.1002/cl2.1230}
+
 \bibitem{mckinney2010} W. McKinney, Data structures for statistical computing in Python, in: Proc. 9th Python in Science Conf., 2010, pp. 56--61.
 
-\bibitem{customtkinter} T. Schimansky, CustomTkinter. \url{https://github.com/TomSchimansky/CustomTkinter} (accessed 8 December 2026).
+\bibitem{customtkinter} T. Schimansky, CustomTkinter. \url{https://github.com/TomSchimansky/CustomTkinter} (accessed 13 December 2026).
 
 \bibitem{hunter2007} J.D. Hunter, Matplotlib: A 2D graphics environment, Comput. Sci. Eng. 9 (2007) 90--95. \url{https://doi.org/10.1109/MCSE.2007.55}
 
-\bibitem{rapidfuzz} M. Bachmann, RapidFuzz. \url{https://github.com/rapidfuzz/RapidFuzz} (accessed 8 December 2026).
+\bibitem{rapidfuzz} M. Bachmann, RapidFuzz. \url{https://github.com/rapidfuzz/RapidFuzz} (accessed 13 December 2026).
 
 \bibitem{landis1977} J.R. Landis, G.G. Koch, The measurement of observer agreement for categorical data, Biometrics 33 (1977) 159--174. \url{https://doi.org/10.2307/2529310}
 
-\bibitem{priem2022} J. Priem, H. Piwowar, R. Orr, OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts, arXiv:2205.01833 (2022). \url{https://doi.org/10.48550/arXiv.2205.01833}
+\bibitem{byrt1993} T. Byrt, J. Bishop, J.B. Carlin, Bias, prevalence and kappa, J. Clin. Epidemiol. 46 (1993) 423--429. \url{https://doi.org/10.1016/0895-4356(93)90018-V}
 
-\bibitem{openalexlicense} OpenAlex, What is OpenAlex? (data licensed CC0). \url{https://help.openalex.org/hc/en-us/articles/24396686889751} (accessed 8 December 2026).
+\bibitem{gwet2008} K.L. Gwet, Computing inter-rater reliability and its variance in the presence of high agreement, Br. J. Math. Stat. Psychol. 61 (2008) 29--48. \url{https://doi.org/10.1348/000711006X126600}
 
-\bibitem{nlmterms} U.S. National Library of Medicine, Terms and conditions for NLM data. \url{https://www.nlm.nih.gov/databases/download/terms_and_conditions.html} (accessed 8 December 2026).
+\bibitem{zenodo} L. Akil, A. El Zaghir, G. El Bizri, \toolname{} \version, Zenodo (2026). \url{https://doi.org/10.5281/zenodo.25157876}
+
+\bibitem{asysddata} K. Hair, ASySD evaluation datasets, Open Science Framework. \url{https://osf.io/2b8uq/} (accessed 13 December 2026).
+
+\bibitem{openalexlicense} OpenAlex, What is OpenAlex? (data licensed CC0). \url{https://help.openalex.org/hc/en-us/articles/24396686889751} (accessed 13 December 2026).
+
+\bibitem{nlmterms} U.S. National Library of Medicine, Terms and conditions for NLM data. \url{https://www.nlm.nih.gov/databases/download/terms_and_conditions.html} (accessed 13 December 2026).
 
 \bibitem{brooke1996} J. Brooke, SUS: a ``quick and dirty'' usability scale, in: P.W. Jordan, B. Thomas, B.A. Weerdmeester, I.L. McClelland (Eds.), Usability Evaluation in Industry, Taylor \& Francis, London, 1996, pp. 189--194.
 
 \bibitem{sauro2011} J. Sauro, A Practical Guide to the System Usability Scale: Background, Benchmarks \& Best Practices, Measuring Usability LLC, Denver, 2011.
 
 \end{thebibliography}
-
-%% ---------------------------------------------------------------
-\section*{Current executable software version}
-
-\begin{table}[!h]
-\small
-\begin{tabular}{|l|p{4.5cm}|p{7.1cm}|}
-\hline
-\textbf{Nr.} & \textbf{(Executable) software metadata description} & \textbf{Metadata} \\
-\hline
-S1 & Current software version & v1.0.0 \\
-\hline
-S2 & Permanent link to executables of this version & \url{https://github.com/lynnakil/systematic-review-assistant/releases/tag/v1.0.0} \\
-\hline
-S3 & Legal software license & MIT License \\
-\hline
-S4 & Computing platforms/operating systems & Windows, macOS; Linux via pip \\
-\hline
-S5 & Installation requirements and dependencies & None for the executables; Python $\geq$ 3.10 for \texttt{pip install systematic-review-assistant} \\
-\hline
-S6 & Link to user manual & \url{https://github.com/lynnakil/systematic-review-assistant/blob/main/docs/USER_GUIDE.md} \\
-\hline
-S7 & Support email for questions & lynn.akil@lau.edu \\
-\hline
-\end{tabular}
-\caption{Software metadata.}
-\label{tab:executable}
-\end{table}
 
 \end{document}
 \endinput

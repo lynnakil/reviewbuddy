@@ -1,0 +1,91 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage{enumitem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\comment}[1]{\par\medskip\textbf{Comment.} \emph{#1}\par}
+\newcommand{\reply}{\textbf{Response.} }
+\newcommand{\pending}[1]{\textcolor{red}{[#1]}}
+
+\begin{document}
+
+\textbf{Response to reviewer comments}\\
+ReviewBuddy (formerly Systematic Review Assistant): An offline desktop tool for deduplication, reviewer agreement and PRISMA 2020 reporting in systematic reviews\\
+Lynn Akil, Angelina El Zaghir, Ghida El Bizri --- 13 December 2026
+
+We thank Dr.\ Seif for the detailed review. Below, each comment is followed by our response and the place in the revised manuscript where the change appears. The software was updated to version 1.1.0 (GitHub release v1.1.0, PyPI package \texttt{reviewbuddy} and Zenodo).
+
+\section*{Overall assessment}
+
+\comment{1. Case study 1 tests 49 pairs and only the identifier rule. Use a labelled benchmark (e.g.\ ASySD datasets) and compare with ASySD, EndNote or revtools.}
+\reply Case study 1 now uses the ASySD Diabetes benchmark (1,845 records, 584 unique publications) with ASySD's group-based metrics, and compares our automatic step with ASySD's recorded output and the original human deduplication (Section 3.1, Table 4). Our automatic step had precision 1.000 and recall 0.681, close to the human reviewers (0.708) and well below ASySD (0.998); we report this plainly and explain that 1,557 further pairs are sent to the user. A comparison with EndNote was not possible because it requires a commercial licence and its result depends on configuration; we cite published EndNote evaluations instead. The 49-pair sample is kept in the repository only as a check of the identifier rule.
+
+\comment{2. All-pairs comparison is $O(n^2)$. Add blocking and report run times at realistic sizes.}
+\reply Duplicate detection now compares records only within blocks (same DOI, same PMID, same first author with year $\pm 1$, plus character-count bounds for identifier conflicts) (Section 2.2). Run times on the ASySD Depression dataset: 0.5\,s for 1,000 records, 15.6\,s for 5,000 and 209\,s for 20,000 (Section 3.1). We state in the limitations that growth is still faster than linear.
+
+\comment{3. Related work misses revtools, metagear, CADIMA, SRA Deduplicator, Zotero.}
+\reply Added, together with Deduklick and EndNote. Table 3 now lists 12 tools with version and check date, and new columns for matching without identifiers and for a no-code interface. The novelty claim was narrowed to the exact combination that is new (Section 1).
+
+\comment{4. The PRISMA figure is not the official PRISMA 2020 layout.}
+\reply The diagram was redrawn to follow the official template: phase labels, side boxes for removed and excluded records, records per database and register, records removed before screening split into duplicates, automation tools and other reasons, full-text exclusion reasons, and an optional ``other methods'' arm (Fig.~3, Section 2.2).
+
+\comment{5. Template and admin: C1--C9 rows, remove Section 3, ethics, funding and data availability, RIS import.}
+\reply All done: the code metadata table has rows C1--C9 and the DOI is cited in the references; Availability is now Section 2.3; Funding, Ethics and Data availability statements were added; RIS import was added to the software and the Import tab.
+
+\section*{Line comments}
+
+\comment{The name is generic and hard to search for.}
+\reply We agree. We also found that the old name was close to the earlier ``Systematic Review Assistant-Deduplication Module'' (Rathbone et al., 2015), a deduplication tool. The software was renamed \textbf{ReviewBuddy}: the PyPI package is now \texttt{reviewbuddy}, the GitHub repository is \url{https://github.com/lynnakil/reviewbuddy} (the old address redirects), and the application title, documentation and paper were updated. We checked that the name was free on PyPI; a business review-management product with a similar name exists, but none in evidence synthesis.
+
+\comment{Qualify the 84\% result in the abstract.}
+\reply The abstract now says ``in a 15-record deduplication task'' and gives the updated result (83\%, $n = 17$).
+
+\comment{Remove the DOI row; cite Zenodo in the references.} \reply Done (Table 1, reference [28]).
+
+\comment{C3 should be a single permanent link.}
+\reply All reproduction material (both case studies, the usability study and the scripts) was moved into one folder, \texttt{reproduce/}, and C3 links to it in the tagged release.
+
+\comment{Related work and comparison table.} \reply See Overall comment 3.
+
+\comment{Add a column for records without identifiers.} \reply Added (``No-ID match'', Table 3).
+
+\comment{Scalability: blocking and a run-time table.} \reply See Overall comment 2.
+
+\comment{Same year and first author miss e-pub/print, conference/journal and transliterated names.}
+\reply Years may now differ by one, and authors are compared as surname plus first initial after removing punctuation, so variants such as ``Al-Khoury, Rami'' and ``Al-Khoury R.'' match (Section 2.2). Conference versus journal versions remain a limitation; the benchmark recall in Table 4 reflects how often our rules miss real duplicates.
+
+\comment{Justify 80 and 95 empirically and make them adjustable in the GUI.}
+\reply Both thresholds can now be changed in the Duplicates tab and are saved with the settings. A threshold sweep from 70 to 100 on the ASySD benchmark (Table 5) shows the trade-off between pairs to review and recall. On this dataset, correct review raises recall from 0.681 to 0.991 at review thresholds of 70--90; moving from 70 to 80 cuts the pairs to review by 15\% with no loss of recall, and 80 is kept as a conservative default although 90 performed equally well here. A second sweep of the likely threshold showed that 95 was the lowest value at which every ``likely duplicate'' pair was a true duplicate (838 of 838; 12 false pairs at 90). Both results are in Section 3.1 and the scripts are in the repository.
+
+\comment{Report a 95\% CI for kappa, PABAK or AC1; support more than two reviewers.}
+\reply The tool now reports an approximate 95\% CI for kappa, PABAK and Gwet's AC1, in the Agreement tab, the session report and the exported script. For case study 2: kappa 0.62 (95\% CI $-0.10$ to $1.00$), PABAK 0.80, AC1 0.87, which illustrates the kappa paradox (Section 3.2). Support for more than two reviewers (Fleiss' kappa) is listed as future work.
+
+\comment{Does ``records removed before screening'' separate duplicates, automation and other reasons?} \reply Yes, now (see Overall comment 4).
+
+\comment{Drop the random seed from the paper.} \reply Removed from the paper; it remains documented in the user guide.
+
+\comment{Merge Section 3 into Section 2.} \reply Done; Illustrative examples, Impact and Conclusions are Sections 3, 4 and 5.
+
+\comment{Add macOS to CI; is the macOS app signed and notarised?}
+\reply macOS was added to the test matrix (91 tests now run on Windows, Linux and macOS). The application is not notarised, because this requires a paid Apple Developer membership; the README and paper explain how to open it the first time, and this is listed as a limitation.
+
+\comment{Validation is far too small.} \reply See Overall comment 1.
+
+\comment{Why did the OpenAlex records lack authors and year?}
+\reply When the evaluation file was built, the OpenAlex author, year and journal fields were initialised as empty strings by mistake; the records had been retrieved through the OpenAlex REST API, which does provide these fields. This was an error in our data preparation, not an OpenAlex limitation, and we say so in Section 3.1. The sample is now only a check of the identifier rule; the main accuracy test uses the ASySD benchmark.
+
+\comment{The PRISMA figure should follow the official template.} \reply See Overall comment 4.
+
+\comment{The dark-theme screenshot is unreadable in print.}
+\reply Replaced with a light-theme screenshot cropped to the content and exported at high resolution (Fig.~2).
+
+\comment{Order effect: most participants did the manual task first. Add an ethics statement.}
+\reply We added five participants who used the application first, giving 9 manual-first and 8 application-first participants ($n = 17$). The time saving was similar in both groups (85.3\% and 81.1\%), so it is not explained by familiarity with the records (Table 6). We note in the limitations that the design was not fully counterbalanced. We also added an ethics statement: no institutional approval was sought for this informal course-project usability evaluation; participants were adult volunteers from our personal networks who gave verbal informed consent, and only participant codes and task data were recorded. Because participants knew the authors, we list possible favourable bias in the SUS ratings as a limitation.
+
+\comment{Missing Funding and Data availability statements.} \reply Added.
+
+\comment{Move the executable-software table to after the code metadata table.} \reply Done (Table 2).
+
+\end{document}

@@ -39,7 +39,7 @@ class ExportTab:
         ctk.CTkButton(buttons, text="Save as Python script",
                       command=self.save_script).pack(side="left", padx=5)
 
-        self.message = ctk.CTkLabel(parent, text="", anchor="w", text_color="gray70")
+        self.message = ctk.CTkLabel(parent, text="", anchor="w", text_color=("gray35", "gray70"))
         self.message.pack(fill="x", padx=15, pady=10)
 
         self.refresh()
