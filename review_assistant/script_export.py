@@ -33,7 +33,7 @@ def build_session_script(
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     used = sorted({IMPORTERS[source] for source, _ in imports})
     lines = [
-        f'"""Replay of a Systematic Review Assistant session (version {version}, {stamp}).',
+        f'"""Replay of a ReviewBuddy session (version {version}, {stamp}).',
         "",
         "Run it with:  python this_file.py",
         "If the input files have moved, update their paths below.",

@@ -1,13 +1,13 @@
 # User guide
 
-This guide walks through a complete session in Systematic Review Assistant, from loading search results to saving the final report. Each section matches one tab of the app, and the tabs are meant to be used in order from left to right.
+This guide walks through a complete session in ReviewBuddy, from loading search results to saving the final report. Each section matches one tab of the app, and the tabs are meant to be used in order from left to right.
 
 ## Starting the app
 
 After installing the package (see the README), open a terminal and run:
 
 ```bash
-python -m review_assistant
+reviewbuddy
 ```
 
 
@@ -85,7 +85,7 @@ The top of the tab summarises the session. Two buttons save the results:
 
 ## Settings
 
-Settings, including the random seed, are saved in `~/.systematic_review_assistant/settings.json`, created the first time the app runs. They are reloaded automatically in every session. To start fresh, delete this file and it will be recreated with the defaults.
+Settings, including the random seed, are saved in `~/.reviewbuddy/settings.json`, created the first time the app runs. They are reloaded automatically in every session. To start fresh, delete this file and it will be recreated with the defaults.
 
 ## Troubleshooting
 

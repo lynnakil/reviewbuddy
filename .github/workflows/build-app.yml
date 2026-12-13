@@ -27,21 +27,21 @@ jobs:
 
       - name: Build Windows app
         if: runner.os == 'Windows'
-        run: pyinstaller --name SystematicReviewAssistant --windowed --onefile --collect-data customtkinter run_app.py
+        run: pyinstaller --name ReviewBuddy --windowed --onefile --collect-data customtkinter run_app.py
 
       - name: Build macOS app
         if: runner.os == 'macOS'
         run: |
-          pyinstaller --name SystematicReviewAssistant --windowed --collect-data customtkinter run_app.py
-          cd dist && ditto -c -k --keepParent SystematicReviewAssistant.app SystematicReviewAssistant-macOS.zip
+          pyinstaller --name ReviewBuddy --windowed --collect-data customtkinter run_app.py
+          cd dist && ditto -c -k --keepParent ReviewBuddy.app ReviewBuddy-macOS.zip
 
       - name: Keep the build as a download
         uses: actions/upload-artifact@v4
         with:
-          name: SystematicReviewAssistant-${{ runner.os }}
+          name: ReviewBuddy-${{ runner.os }}
           path: |
-            dist/SystematicReviewAssistant.exe
-            dist/SystematicReviewAssistant-macOS.zip
+            dist/ReviewBuddy.exe
+            dist/ReviewBuddy-macOS.zip
           if-no-files-found: ignore
 
       - name: Attach to the GitHub release
@@ -49,5 +49,5 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            dist/SystematicReviewAssistant.exe
-            dist/SystematicReviewAssistant-macOS.zip
+            dist/ReviewBuddy.exe
+            dist/ReviewBuddy-macOS.zip

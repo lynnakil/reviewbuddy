@@ -1,4 +1,4 @@
-"""Main window of the Systematic Review Assistant."""
+"""Main window of ReviewBuddy."""
 from dataclasses import dataclass, field
 
 import customtkinter as ctk
@@ -38,7 +38,7 @@ class App(ctk.CTk):
 
     def __init__(self) -> None:
         super().__init__()
-        self.title("Systematic Review Assistant")
+        self.title("ReviewBuddy")
         self.geometry("1000x650")
         self.session = SessionState(settings=load_app_settings())  
 

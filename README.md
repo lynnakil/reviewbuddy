@@ -1,6 +1,6 @@
-# Systematic Review Assistant
+# ReviewBuddy
 
-Systematic Review Assistant is a desktop application that takes care of the repetitive groundwork of a systematic review. It merges search results from PubMed, Scopus, Web of Science and any RIS export, removes duplicate records, measures how well two screeners agree, and produces a PRISMA 2020 flow diagram. It runs entirely offline, so no data ever leaves your computer, and it requires no programming.
+ReviewBuddy is a desktop application that takes care of the repetitive groundwork of a systematic review. It merges search results from PubMed, Scopus, Web of Science and any RIS export, removes duplicate records, measures how well two screeners agree, and produces a PRISMA 2020 flow diagram. It runs entirely offline, so no data ever leaves your computer, and it requires no programming.
 
 ![Duplicates tab](docs/screenshots/02_duplicates.png)
 
@@ -17,16 +17,16 @@ Systematic Review Assistant is a desktop application that takes care of the repe
 You need Python 3.10 or later with Tkinter, which is included in the standard python.org and Anaconda installers.
 
 ```bash
-pip install systematic-review-assistant
+pip install reviewbuddy
 ```
 
-Standalone apps for Windows and macOS (no Python needed) are attached to each [GitHub release](https://github.com/lynnakil/systematic-review-assistant/releases). On macOS the app is not signed, so the first time, right-click it and choose **Open**.
+Standalone apps for Windows and macOS (no Python needed) are attached to each [GitHub release](https://github.com/lynnakil/reviewbuddy/releases). On macOS the app is not signed, so the first time, right-click it and choose **Open**.
 
 If you want to work on the code itself:
 
 ```bash
-git clone https://github.com/lynnakil/systematic-review-assistant.git
-cd systematic-review-assistant
+git clone https://github.com/lynnakil/reviewbuddy.git
+cd reviewbuddy
 pip install -e ".[dev]"
 ```
 
@@ -35,8 +35,10 @@ pip install -e ".[dev]"
 Start the application with:
 
 ```bash
-python -m review_assistant
+reviewbuddy
 ```
+
+(`python -m review_assistant` also works; `review_assistant` is the name of the Python package inside ReviewBuddy.)
 
 The window is organised in five tabs that follow the order of a review:
 
@@ -89,7 +91,7 @@ With the sample files, this imports 15 records, removes 5 duplicates and leaves 
 
 ## Reproducibility
 
-Your settings, including the random seed (2026 by default), are stored in `~/.systematic_review_assistant/settings.json` and reloaded every time the app starts. The session report records the files that were loaded, the settings, every count, all duplicate pairs and decisions, the reviewer agreement, the PRISMA counts, and the exact Python and package versions used. Everything needed to reproduce the paper is in the `reproduce/` folder: both case studies and the usability study, with their data, scripts and outputs. To recompute the numbers reported in the paper, run:
+Your settings, including the random seed (2026 by default), are stored in `~/.reviewbuddy/settings.json` and reloaded every time the app starts. The session report records the files that were loaded, the settings, every count, all duplicate pairs and decisions, the reviewer agreement, the PRISMA counts, and the exact Python and package versions used. Everything needed to reproduce the paper is in the `reproduce/` folder: both case studies and the usability study, with their data, scripts and outputs. To recompute the numbers reported in the paper, run:
 
 ```bash
 python reproduce/reproduce_case_studies.py

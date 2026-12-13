@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata below."
-title: "Systematic Review Assistant"
-abstract: "An offline desktop application that imports PubMed, Scopus and Web of Science exports, removes duplicate records, measures two-reviewer agreement with Cohen's kappa, and produces PRISMA 2020 flow diagrams."
+title: "ReviewBuddy"
+abstract: "An offline desktop application that imports PubMed, Scopus and Web of Science and RIS exports, removes duplicate records, measures two-reviewer agreement (Cohen's kappa with confidence interval, PABAK, Gwet's AC1), and produces PRISMA 2020 flow diagrams."
 version: 1.1.0
 date-released: 2026-12-13
 authors:
@@ -15,7 +15,7 @@ authors:
     given-names: Ghida
     affiliation: "Lebanese American University"
 doi: "10.5281/zenodo.24985254"
-repository-code: "https://github.com/lynnakil/systematic-review-assistant"
+repository-code: "https://github.com/lynnakil/reviewbuddy"
 license: MIT
 type: software
 keywords:

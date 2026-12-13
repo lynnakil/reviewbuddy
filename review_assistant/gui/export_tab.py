@@ -13,11 +13,12 @@ from review_assistant.session_summary import report_extras, summarize_session
 
 
 def package_version() -> str:
-    """Installed version of our package, e.g. '0.2.0'."""
+    """Installed version of our package, e.g. '1.1.0'."""
     try:
-        return metadata.version("systematic-review-assistant")
+        return metadata.version("reviewbuddy")
     except metadata.PackageNotFoundError:
-        return "unknown"
+        from review_assistant import __version__
+        return __version__
 
 
 class ExportTab:

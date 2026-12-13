@@ -12,7 +12,7 @@ DEFAULT_SETTINGS = {
 
 def default_settings_path() -> Path:
     """Where the app keeps its settings file: a folder in the user's home."""
-    return Path.home() / ".systematic_review_assistant" / "settings.json"
+    return Path.home() / ".reviewbuddy" / "settings.json"
 
 
 def load_app_settings(path: Path | None = None) -> dict:

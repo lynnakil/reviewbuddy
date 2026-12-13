@@ -2,6 +2,7 @@
 
 ## 1.1.0 - 2026-12-13
 
+- Renamed to **ReviewBuddy** (previously Systematic Review Assistant). Install with `pip install reviewbuddy` and start with `reviewbuddy`. The Python package is still imported as `review_assistant`.
 - RIS import.
 - Faster duplicate detection: records are compared only within candidate blocks (DOI, PMID, title tokens) instead of all pairs.
 - Year tolerance of one year and author matching by surname and first initial.
