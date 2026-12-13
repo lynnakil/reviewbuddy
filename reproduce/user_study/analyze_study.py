@@ -1,7 +1,7 @@
 """Summarise the usability study: SUS scores and time saved.
 
 Usage:
-    python user_study/analyze_study.py user_study/results.xlsx
+    python reproduce/user_study/analyze_study.py reproduce/user_study/results.xlsx
 """
 import sys
 from statistics import mean, median, stdev
@@ -77,7 +77,7 @@ def by_order(timed: pd.DataFrame) -> dict:
 
 
 if __name__ == "__main__":
-    path = sys.argv[1] if len(sys.argv) > 1 else "user_study/results.xlsx"
+    path = sys.argv[1] if len(sys.argv) > 1 else "reproduce/user_study/results.xlsx"
     for key, value in summarize(pd.read_excel(path)).items():
         if key == "by_order":
             for order, numbers in value.items():

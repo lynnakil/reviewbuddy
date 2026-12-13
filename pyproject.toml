@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "systematic-review-assistant"
-version = "1.0.0"
+version = "1.1.0"
 description = "Offline desktop app for systematic reviews: import, deduplication, reviewer agreement and PRISMA diagrams"
 readme = "README.md"
 license = { file = "LICENSE" }

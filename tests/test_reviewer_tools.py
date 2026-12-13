@@ -54,3 +54,28 @@ def test_prisma_counts_validate_and_reject_inconsistent_numbers():
     counts["screened"] = 7
     with pytest.raises(ValueError, match="screened"):
         validate_prisma_counts(counts)
+
+
+def test_agreement_extras_match_case_study_2():
+    reviewer_1 = ["include"] * 8 + ["exclude"] * 2
+    reviewer_2 = ["include"] * 8 + ["exclude", "include"]
+    result = calculate_agreement(pd.DataFrame({
+        "record_id": [f"P{i:02d}" for i in range(10)],
+        "reviewer_1": reviewer_1, "reviewer_2": reviewer_2}))
+    assert result["expected_agreement"] == pytest.approx(0.74)
+    assert result["cohens_kappa"] == pytest.approx(0.6154, abs=1e-4)
+    assert result["pabak"] == pytest.approx(0.8)
+    assert result["gwet_ac1"] == pytest.approx(0.8658, abs=1e-4)
+    assert result["kappa_ci_low"] == pytest.approx(-0.0997, abs=1e-3)
+    assert result["kappa_ci_high"] == 1.0
+
+
+def test_ac1_stays_high_when_kappa_paradox_appears():
+    # 19 of 20 agreed, nearly everything included: kappa is low, AC1 and PABAK are not.
+    reviewer_1 = ["include"] * 19 + ["exclude"]
+    reviewer_2 = ["include"] * 20
+    result = calculate_agreement(pd.DataFrame({
+        "record_id": range(20), "reviewer_1": reviewer_1, "reviewer_2": reviewer_2}))
+    assert result["cohens_kappa"] == pytest.approx(0.0)
+    assert result["pabak"] == pytest.approx(0.9)
+    assert result["gwet_ac1"] > 0.9

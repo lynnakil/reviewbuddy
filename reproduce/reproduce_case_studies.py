@@ -2,7 +2,7 @@
 
 Run from the repository folder:
 
-    python reproduce_case_studies.py
+    python reproduce/reproduce_case_studies.py
 """
 
 from pathlib import Path
@@ -70,6 +70,8 @@ def case_study_2() -> None:
     counts = complete_prisma_counts(
         identified=15, duplicates_removed=5, records_excluded=1,
         reports_not_retrieved=3, full_text_excluded=1,
+        sources={"PubMed": 10, "Scopus": 5},
+        full_text_reasons={"No clinical prediction or detection model": 1},
     )
     output = folder / "prisma_reproduced.png"
     draw_prisma_diagram(counts, output)
@@ -77,8 +79,13 @@ def case_study_2() -> None:
     print("Case study 2")
     print(f"  records: {agreement['records']}, agreement: {agreement['percent_agreement']:.0f}%")
     print(f"  expected agreement: {agreement['expected_agreement']:.2f}, "
-          f"Cohen's kappa: {agreement['cohens_kappa']:.3f}")
-    print(f"  PRISMA counts: {counts}")
+          f"Cohen's kappa: {agreement['cohens_kappa']:.3f} "
+          f"(95% CI {agreement['kappa_ci_low']:.2f} to {agreement['kappa_ci_high']:.2f})")
+    print(f"  PABAK: {agreement['pabak']:.2f}, Gwet's AC1: {agreement['gwet_ac1']:.3f}")
+    main = {key: counts[key] for key in ("identified", "duplicates_removed", "screened", "records_excluded",
+                                          "reports_sought", "reports_not_retrieved", "reports_assessed",
+                                          "full_text_excluded", "studies_included")}
+    print(f"  PRISMA counts: {main}")
     print(f"  diagram saved to {output.relative_to(HERE)}")
 
 

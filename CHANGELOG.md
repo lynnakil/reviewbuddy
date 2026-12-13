@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0 - 2026-12-13
+
+- RIS import.
+- Faster duplicate detection: records are compared only within candidate blocks (DOI, PMID, title tokens) instead of all pairs.
+- Year tolerance of one year and author matching by surname and first initial.
+- Similarity thresholds can be changed in the Duplicates tab and are saved with the settings.
+- Reviewer agreement adds a 95% confidence interval for kappa, PABAK and Gwet's AC1.
+- PRISMA diagram redrawn in the official PRISMA 2020 layout: records per database and register, records removed before screening by reason, full-text exclusion reasons, and an optional "other methods" arm.
+- Tests run on Windows, Linux and macOS.
+- Case study 1 re-run on the public ASySD benchmark datasets; user study extended to 17 participants.
+
 ## 1.0.0 - 2026-12-08
 
 - Desktop app with five tabs: Import, Duplicates, Agreement, PRISMA and Export.

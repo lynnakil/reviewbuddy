@@ -20,6 +20,7 @@ Export your search results from each database, then load them here.
 | PubMed | MEDLINE / `.nbib` (or `.txt`) | **Load PubMed file** |
 | Scopus | CSV | **Load Scopus file** |
 | Web of Science | Tab-delimited `.txt` | **Load Web of Science file** |
+| Any database or reference manager | RIS (`.ris`) | **Load RIS file** |
 
 You can load several files, including more than one from the same database. All records are combined into one table, each record gets an ID (R000001, R000002, ...), and the line above the table shows how many came from each source.
 
@@ -27,9 +28,11 @@ If a file is empty or is not a real export from that database, the app rejects i
 
 ## 2. Duplicates
 
+Before searching you can change the two title-similarity thresholds (0–100) next to the button: **Review threshold** (default 80) and **Likely threshold** (default 95). They are saved and reused the next time you open the app, and recorded in the session report.
+
 Click **Find duplicates**. The search runs in the background with a progress bar, so the window stays responsive even with thousands of records.
 
-The app compares DOIs, PubMed IDs, titles, years and first authors, and sorts every match into one of these groups:
+The app only compares records that could plausibly match (same DOI or PubMed ID, or similar title words), which keeps large searches fast. It compares DOIs, PubMed IDs, titles, publication years (allowing a difference of one year, for e-pub versus print) and first authors (surname and first initial), and sorts every match into one of these groups:
 
 - **Confirmed duplicate**: removed automatically.
 - **Likely duplicate**, **Uncertain** or **Identifier conflict**: shown to you for a decision.
@@ -46,7 +49,8 @@ This tab compares the title and abstract screening of two independent reviewers.
 
 As soon as both are loaded, the app shows:
 
-- **Cohen's kappa**, with a plain-language label (for example, *substantial agreement*)
+- **Cohen's kappa**, with a plain-language label (for example, *substantial agreement*) and its 95% confidence interval
+- **PABAK** and **Gwet's AC1**, two agreement measures that are less misleading than kappa when almost all papers are included or almost all excluded
 - the number and percentage of papers they agreed on, and the agreement expected by chance
 - a table of the papers they disagreed on, so they can discuss them
 
@@ -58,15 +62,19 @@ When you open this tab, the app fills in the numbers it already knows:
 
 | Field | Filled in from |
 |---|---|
-| Records identified | the Import tab |
+| Records from each database (for example `PubMed: 10; Scopus: 5`) | the Import tab |
+| Records from registers | entered by you (0 by default) |
 | Duplicates removed | the Duplicates tab |
+| Removed by automation tools, removed for other reasons | entered by you (0 by default) |
 | Excluded at title/abstract screening | the papers both reviewers excluded |
 | Full texts not retrieved | entered by you |
-| Excluded after reading full text | entered by you |
+| Excluded after reading full text, with optional reasons (`Wrong population: 1; Wrong outcome: 2`) | entered by you |
 
-Adjust any number if needed, for example after the reviewers resolve their disagreements, then click **Draw diagram**. The app works out the remaining counts (records screened, reports sought, reports assessed, studies included), checks that they add up, and draws the PRISMA 2020 flow diagram inside the window. If the numbers are impossible, such as excluding more papers than were screened, it explains the problem instead of drawing.
+Tick **Add the 'other methods' arm** if you also found studies through websites, organisations or citation searching, and enter those counts.
 
-**Save diagram (PNG / PDF)** saves the figure for your paper. **Fill from this session** restores the automatic values.
+Adjust any number if needed, for example after the reviewers resolve their disagreements, then click **Draw diagram**. The app works out the remaining counts (records screened, reports sought, reports assessed, studies included), checks that they add up, and draws the diagram inside the window in the layout of the official PRISMA 2020 template, with removed and excluded records in boxes to the side. If the numbers are impossible, such as excluding more papers than were screened, it explains the problem instead of drawing.
+
+**Save diagram (PNG / PDF)** saves the figure for your paper (PNG at 300 dpi). **Fill from this session** restores the automatic values.
 
 ## 5. Export
 

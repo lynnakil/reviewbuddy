@@ -16,4 +16,4 @@ The screening package has the article links below. Six full articles were access
 
 ## What to do about the three pending papers
 
-Ask a teammate to send the full PDFs for P0004, P0005, and P0009 if they have access, or open the article records through the school library. Once the papers are read, record each decision and reason in `case_study_2/full_text_assessment.csv`, then update the final study count and flow diagram. A citation or abstract page alone does not prove the full paper's eligibility.
+Ask a teammate to send the full PDFs for P0004, P0005, and P0009 if they have access, or open the article records through the school library. Once the papers are read, record each decision and reason in `reproduce/case_study_2/full_text_assessment.csv`, then update the final study count and flow diagram. A citation or abstract page alone does not prove the full paper's eligibility.

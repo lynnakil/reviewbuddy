@@ -1,15 +1,15 @@
 # Systematic Review Assistant
 
-Systematic Review Assistant is a desktop application that takes care of the repetitive groundwork of a systematic review. It merges search results from PubMed, Scopus and Web of Science, removes duplicate records, measures how well two screeners agree, and produces a PRISMA 2020 flow diagram. It runs entirely offline, so no data ever leaves your computer, and it requires no programming.
+Systematic Review Assistant is a desktop application that takes care of the repetitive groundwork of a systematic review. It merges search results from PubMed, Scopus, Web of Science and any RIS export, removes duplicate records, measures how well two screeners agree, and produces a PRISMA 2020 flow diagram. It runs entirely offline, so no data ever leaves your computer, and it requires no programming.
 
 ![Duplicates tab](docs/screenshots/02_duplicates.png)
 
 ## What it does
 
-- **Imports** exports from PubMed (`.nbib`), Scopus (`.csv`) and Web of Science (`.txt`) into a single table.
-- **Finds duplicates** across databases. Exact matches are removed automatically, and uncertain pairs are shown side by side so you can decide.
-- **Measures reviewer agreement** with Cohen's kappa and lists the papers two screeners disagreed on.
-- **Draws the PRISMA 2020 diagram**, filling in most of the counts from your session.
+- **Imports** exports from PubMed (`.nbib`), Scopus (`.csv`), Web of Science (`.txt`) and RIS (`.ris`) into a single table.
+- **Finds duplicates** across databases, fast enough for tens of thousands of records. Exact matches are removed automatically, uncertain pairs are shown side by side so you can decide, and the similarity thresholds can be adjusted.
+- **Measures reviewer agreement** with Cohen's kappa (with a 95% confidence interval), PABAK and Gwet's AC1, and lists the papers two screeners disagreed on.
+- **Draws the PRISMA 2020 diagram** in the official template layout, filling in most of the counts from your session.
 - **Exports** the final paper list and a complete session report, so every result can be traced and reproduced.
 
 ## Installation
@@ -17,8 +17,10 @@ Systematic Review Assistant is a desktop application that takes care of the repe
 You need Python 3.10 or later with Tkinter, which is included in the standard python.org and Anaconda installers.
 
 ```bash
-pip install git+https://github.com/lynnakil/systematic-review-assistant.git
+pip install systematic-review-assistant
 ```
+
+Standalone apps for Windows and macOS (no Python needed) are attached to each [GitHub release](https://github.com/lynnakil/systematic-review-assistant/releases). On macOS the app is not signed, so the first time, right-click it and choose **Open**.
 
 If you want to work on the code itself:
 
@@ -87,10 +89,10 @@ With the sample files, this imports 15 records, removes 5 duplicates and leaves 
 
 ## Reproducibility
 
-Your settings, including the random seed (2026 by default), are stored in `~/.systematic_review_assistant/settings.json` and reloaded every time the app starts. The session report records the files that were loaded, the settings, every count, all duplicate pairs and decisions, the reviewer agreement, the PRISMA counts, and the exact Python and package versions used. The data and outputs behind both case studies are in `case_study_1/` and `case_study_2/`. To recompute the numbers reported in the paper, run:
+Your settings, including the random seed (2026 by default), are stored in `~/.systematic_review_assistant/settings.json` and reloaded every time the app starts. The session report records the files that were loaded, the settings, every count, all duplicate pairs and decisions, the reviewer agreement, the PRISMA counts, and the exact Python and package versions used. Everything needed to reproduce the paper is in the `reproduce/` folder: both case studies and the usability study, with their data, scripts and outputs. To recompute the numbers reported in the paper, run:
 
 ```bash
-python reproduce_case_studies.py
+python reproduce/reproduce_case_studies.py
 ```
 
 ## Sample data
@@ -115,8 +117,7 @@ The test suite also runs automatically on Windows and Linux for every push to th
 review_assistant/              core functions, independent of the interface
 review_assistant/gui/          the desktop application, one file per tab
 tests/                         automated tests
-case_study_1/, case_study_2/   data and results used in the paper
-user_study/                    usability study data and analysis
+reproduce/                     case studies, usability study and scripts that reproduce the paper
 paper/                         SoftwareX manuscript (LaTeX source and PDF)
 ```
 

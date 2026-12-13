@@ -34,3 +34,15 @@ def test_optional_steps_are_left_out():
 def test_nothing_imported_is_rejected():
     with pytest.raises(ValueError, match="No files"):
         build_session_script([], [], None, None, {}, "1.0.0")
+
+def test_script_with_new_prisma_inputs_is_valid_python():
+    script = build_session_script(
+        imports=[("PubMed", "real_pubmed.nbib")], review_decisions=[],
+        screening_files={1: "r1.xlsx", 2: "r2.xlsx"},
+        prisma_inputs={"identified": 15, "duplicates_removed": 5, "records_excluded": 1,
+                       "reports_not_retrieved": 3, "full_text_excluded": 1,
+                       "sources": {"PubMed": 10, "Scopus": 5},
+                       "full_text_reasons": {"No clinical model": 1}},
+        settings={"random_seed": 2026}, version="1.1.0")
+    compile(script, "replay.py", "exec")
+    assert "sources={'PubMed': 10, 'Scopus': 5}" in script

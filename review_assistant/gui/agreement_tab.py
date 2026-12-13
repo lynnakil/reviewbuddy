@@ -107,7 +107,9 @@ class AgreementTab:
 
         agreed = result["records"] - len(result["disagreement_record_ids"])
         self.result.configure(text=(
-            f"Cohen's kappa: {result['cohens_kappa']:.2f}  ({interpret_kappa(result['cohens_kappa'])})\n"
+            f"Cohen's kappa: {result['cohens_kappa']:.2f}  ({interpret_kappa(result['cohens_kappa'])})  ·  "
+            f"95% CI {result['kappa_ci_low']:.2f} to {result['kappa_ci_high']:.2f}\n"
+            f"PABAK: {result['pabak']:.2f}  ·  Gwet's AC1: {result['gwet_ac1']:.2f}\n"
             f"Agreed on {agreed} of {result['records']} papers ({result['percent_agreement']:.0f}%)  ·  "
             f"agreement expected by chance: {result['expected_agreement'] * 100:.0f}%"))
 

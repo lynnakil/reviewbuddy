@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata below."
 title: "Systematic Review Assistant"
 abstract: "An offline desktop application that imports PubMed, Scopus and Web of Science exports, removes duplicate records, measures two-reviewer agreement with Cohen's kappa, and produces PRISMA 2020 flow diagrams."
-version: 1.0.0
-date-released: 2026-12-08
+version: 1.1.0
+date-released: 2026-12-13
 authors:
   - family-names: Akil
     given-names: Lynn

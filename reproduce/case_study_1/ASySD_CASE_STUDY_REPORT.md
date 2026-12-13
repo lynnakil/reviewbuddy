@@ -121,7 +121,7 @@ The evaluation and benchmarking scripts are provided in the project repository:
 - `asysd_evaluation_results.csv`
 - `benchmark_results.csv`
 
-The original datasets can be obtained from the public ASySD evaluation repository and placed in the `case_study_1/asysd_data/` directory.
+The original datasets can be obtained from the public ASySD evaluation repository and placed in the `reproduce/case_study_1/asysd_data/` directory.
 
 Dataset source: https://osf.io/2b8uq/
 ## Threshold Sensitivity Analysis
@@ -199,8 +199,8 @@ likely-duplicate threshold.
 
 The experiments can be reproduced by running:
 
-- python case_study_1/threshold_sweep.py
-- python case_study_1/likely_threshold_sweep.py
+- python reproduce/case_study_1/threshold_sweep.py
+- python reproduce/case_study_1/likely_threshold_sweep.py
 
 The corresponding results are saved in:
 

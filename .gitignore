@@ -9,9 +9,13 @@ dist/
 *.spec
 pypi_dist/
 # External ASySD evaluation datasets
-case_study_1/asysd_data/
+reproduce/case_study_1/asysd_data/
 
 # Temporary development and benchmarking files
 baseline_duplicates.py
 benchmark_optimization.py
 inspect_asysd.py
+
+# Output of reproduce_case_studies.py
+reproduce/case_study_2/prisma_reproduced.png
+.coverage

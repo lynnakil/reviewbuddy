@@ -22,7 +22,7 @@ def build_session_script(
     imports: (database, file path) in the order the files were loaded
     review_decisions: the user's same/different choices on duplicate pairs
     screening_files: reviewer number -> filled screening form, if loaded
-    prisma_inputs: the five PRISMA numbers entered in the app, if drawn
+    prisma_inputs: the PRISMA numbers entered in the app, if drawn
     """
     if not imports:
         raise ValueError("No files were imported, so there is nothing to export.")
@@ -93,10 +93,12 @@ def build_session_script(
             f"    read_reviewer_decisions({screening_files[2]!r}, reviewer=2))",
             "agreement = calculate_agreement(screening)",
             'print(f"Cohen\'s kappa: {agreement[\'cohens_kappa\']:.2f} '
-            '({agreement[\'percent_agreement\']:.0f}% agreement)")',
+            '(95% CI {agreement[\'kappa_ci_low\']:.2f} to {agreement[\'kappa_ci_high\']:.2f}), '
+            'PABAK {agreement[\'pabak\']:.2f}, Gwet\'s AC1 {agreement[\'gwet_ac1\']:.2f}, '
+            '{agreement[\'percent_agreement\']:.0f}% agreement")',
         ]
     if prisma_inputs:
-        arguments = ", ".join(f"{key}={value}" for key, value in prisma_inputs.items())
+        arguments = ", ".join(f"{key}={value!r}" for key, value in prisma_inputs.items())
         lines += [
             "",
             f"counts = complete_prisma_counts({arguments})",

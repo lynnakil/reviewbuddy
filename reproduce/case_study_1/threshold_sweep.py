@@ -10,9 +10,9 @@ For each review threshold, the script runs duplicate detection and reports:
 All recall/precision values use the ASySD group-based method
 (calculate_group_metrics in evaluate_asysd.py).
 
-Run from the repository folder, with the Diabetes CSV in case_study_1/asysd_data/:
+Run from the repository folder, with the Diabetes CSV in reproduce/case_study_1/asysd_data/:
 
-    python case_study_1/threshold_sweep.py
+    python reproduce/case_study_1/threshold_sweep.py
 """
 
 from pathlib import Path

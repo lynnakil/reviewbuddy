@@ -34,10 +34,10 @@ def report_extras(
     """Extra sections for the session report: agreement, PRISMA and software details."""
     extras: dict = {"run_information": run_info}
     if agreement is not None:
-        kappa = agreement["cohens_kappa"]
         extras["reviewer_agreement"] = {
-            **agreement,
-            "cohens_kappa": None if pd.isna(kappa) else round(float(kappa), 4),
+            key: (None if pd.isna(value) else round(float(value), 4))
+            if isinstance(value, float) else value
+            for key, value in agreement.items()
         }
     if screening_decisions is not None:
         extras["screening_decisions"] = screening_decisions[
